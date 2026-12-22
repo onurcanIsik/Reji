@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 
-abstract final class RejiColors {
+abstract final class RejiBrand {
   static const navy = Color(0xFF10202B);
   static const cream = Color(0xFFF6F3EE);
   static const teal = Color(0xFF2EC4B6);
