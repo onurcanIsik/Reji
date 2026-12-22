@@ -1,0 +1,21 @@
+name: reji_mcp
+description: "MCP commands that let Claude use Reji."
+version: 0.1.0
+repository: https://github.com/onurcanIsik/Reji
+publish_to: 'none'
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  reji_core:
+    path: ../reji_core
+
+  # MCP
+  mcp_dart: ^2.4.5
+
+  # Utilities
+  http: ^1.7.0
+  path: ^1.9.1
+dev_dependencies:
+  lints: ^6.1.0

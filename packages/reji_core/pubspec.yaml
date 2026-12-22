@@ -1,0 +1,24 @@
+name: reji_core
+description: "Video model and templates for Reji."
+version: 0.1.0
+repository: https://github.com/onurcanIsik/Reji
+publish_to: 'none'
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  # Models
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+
+  # Utilities
+  path: ^1.9.1
+  uuid: ^4.7.0
+
+dev_dependencies:
+  # Code generation
+  build_runner: ^2.17.2
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  lints: ^6.1.0
