@@ -1,0 +1,30 @@
+name: Hata bildirimi
+description: Bir şey beklediğin gibi çalışmadıysa
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Ne oldu?
+      description: Ne bekliyordun, onun yerine ne oldu? Ekran görüntüsü varsa ekle.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Nasıl oluşuyor?
+      placeholder: |
+        1. Yeni video'ya bastım
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Ortam
+      description: "Terminalde çıktısı: `sw_vers -productVersion; uname -m; flutter --version | head -1; ffmpeg -version | head -1; claude --version`"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Hata mesajı ya da günlük
+      description: Paylaşmadan önce özel bilgileri (dosya yolları, anahtarlar, app'inin içeriği) temizle.
+      render: text

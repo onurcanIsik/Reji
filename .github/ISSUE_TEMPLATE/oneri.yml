@@ -1,0 +1,13 @@
+name: Öneri
+description: Yeni bir özellik ya da iyileştirme fikri
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Neyi çözmek istiyorsun?
+      description: Çözümden önce ihtiyacı anlat.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Aklındaki çözüm
