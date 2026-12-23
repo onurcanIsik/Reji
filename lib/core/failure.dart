@@ -13,6 +13,14 @@ final class StorageFailure extends Failure {
   const StorageFailure(super.message);
 }
 
-final class ValidationFailure extends Failure {
-  const ValidationFailure(super.message);
+final class ToolFailure extends Failure {
+  const ToolFailure(super.message);
+}
+
+final class ClaudeFailure extends Failure {
+  const ClaudeFailure(super.message);
+}
+
+final class ProjectFailure extends Failure {
+  const ProjectFailure(super.message);
 }

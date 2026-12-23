@@ -36,6 +36,7 @@ abstract final class RejiSize {
   static const double trackMusic = 46;
   static const double track = 38;
   static const Size minWindow = Size(1180, 760);
+  static const Size minContent = Size(1180, 728);
 }
 
 /// Hareket süreleri.
@@ -122,36 +123,42 @@ abstract final class RejiText {
     fontSize: 14,
     height: 20 / 14,
     fontWeight: FontWeight.w600,
+    letterSpacing: 0,
   );
   static const TextStyle body = TextStyle(
     fontFamily: sans,
     fontSize: 13,
     height: 18 / 13,
     fontWeight: FontWeight.w400,
+    letterSpacing: 0,
   );
   static const TextStyle bodyStrong = TextStyle(
     fontFamily: sans,
     fontSize: 13,
     height: 18 / 13,
     fontWeight: FontWeight.w500,
+    letterSpacing: 0,
   );
   static const TextStyle caption = TextStyle(
     fontFamily: sans,
     fontSize: 12,
     height: 17 / 12,
     fontWeight: FontWeight.w400,
+    letterSpacing: 0,
   );
   static const TextStyle mono = TextStyle(
     fontFamily: monoFamily,
     fontSize: 12,
     height: 17 / 12,
     fontWeight: FontWeight.w400,
+    letterSpacing: 0,
   );
   static const TextStyle monoSmall = TextStyle(
     fontFamily: monoFamily,
     fontSize: 11,
     height: 15 / 11,
     fontWeight: FontWeight.w400,
+    letterSpacing: 0,
   );
 }
 
