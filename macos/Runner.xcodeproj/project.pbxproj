@@ -245,6 +245,7 @@
 				33CC110E2044A8840003C045 /* Bundle Framework */,
 				3399D490228B24CF009A79C7 /* ShellScript */,
 				7878A464A511A28D2828304E /* [CP] Embed Pods Frameworks */,
+				5E1100000000000000000001 /* Bundle reji-mcp */,
 			);
 			buildRules = (
 			);
@@ -333,6 +334,22 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		5E1100000000000000000001 /* Bundle reji-mcp */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle reji-mcp";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\ncd \"$PROJECT_DIR/../packages/reji_mcp\"\nDART=\"$FLUTTER_ROOT/bin/cache/dart-sdk/bin/dart\"\n\"$DART\" pub get >/dev/null\nHELPERS=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Helpers\"\nmkdir -p \"$HELPERS\"\n\"$DART\" compile exe bin/reji_mcp.dart -o \"$HELPERS/reji-mcp\" >/dev/null\n/usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" --timestamp=none \"$HELPERS/reji-mcp\"\n";
+			showEnvVarsInLog = 0;
+		};
 		1B186C44B3DE6EFB01805942 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
