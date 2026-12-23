@@ -505,7 +505,7 @@
   "settingsOutputFolder": "Output folder",
   "settingsGeneral": "General",
   "settingsInterfaceLanguage": "Interface language",
-  "settingsLicense": "Open source, MIT license",
+  "settingsLicense": "Source available, MIT + Commons Clause",
   "settingsOpenGithub": "Open on GitHub",
   "settingsVoiceIsOff": "The voiceover is off. You can turn it on in Settings.",
   "settingsVoiceUnreadable": "The sound file could not be read.",

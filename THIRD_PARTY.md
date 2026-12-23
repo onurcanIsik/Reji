@@ -1,6 +1,6 @@
 # Üçüncü taraf bileşenler
 
-Reji [MIT](LICENSE) lisanslıdır. Birlikte gelen ya da sonradan indirilen bileşenlerin kendi lisansları vardır.
+Reji [MIT + Commons Clause](LICENSE) ile lisanslıdır. Birlikte gelen ya da sonradan indirilen bileşenlerin kendi lisansları vardır.
 
 ## Uygulamanın içinde gelenler
 

@@ -8,7 +8,7 @@
 **Promo videos and store screenshots for your Flutter app. Pick the folder and let your own Claude Code do the rest.**
 
 [![CI](https://github.com/onurcanIsik/Reji/actions/workflows/ci.yml/badge.svg)](https://github.com/onurcanIsik/Reji/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2EC4B6.svg)](LICENSE)
+[![License: MIT + Commons Clause](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-2EC4B6.svg)](LICENSE)
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-10202B.svg)
 ![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-10202B.svg)
 
@@ -20,7 +20,7 @@
 
 ![The Reji video editor](docs/images/editor.en.png)
 
-Reji is an open-source macOS app. Claude studies your project, writes the script, opens your app in the simulator to record the scenes, then adds the voiceover and edits the video. You watch it happen live and change anything you like, by hand or by writing to Claude.
+Reji is a free, source-available macOS app. Claude studies your project, writes the script, opens your app in the simulator to record the scenes, then adds the voiceover and edits the video. You watch it happen live and change anything you like, by hand or by writing to Claude.
 
 <table>
 <tr>
@@ -166,10 +166,15 @@ flutter test
 (cd packages/reji_mcp && dart test)
 ```
 
-Code comments are short and in English. Texts in the interface live in `lib/l10n/`. To add a language, copy `app_en.arb` to `app_<code>.arb`, translate it, run `flutter gen-l10n` and add the code to `CFBundleLocalizations` in `macos/Runner/Info.plist`. The [architecture notes](docs/mimari.md) and the full [contributing guide](CONTRIBUTING.md) are in Turkish.
+Code comments are short and in English. Texts in the interface live in `lib/l10n/`. To add a language, copy `app_en.arb` to `app_<code>.arb`, translate it, run `flutter gen-l10n` and add the code to `CFBundleLocalizations` in `macos/Runner/Info.plist`. By opening a pull request you provide your contribution under the MIT license; it is published in Reji under MIT + Commons Clause. The [architecture notes](docs/mimari.md) and the full [contributing guide](CONTRIBUTING.md) are in Turkish.
 
 ## License
 
-Reji is licensed under [MIT](LICENSE). The licences of the bundled fonts and the downloadable voice model are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+Reji is licensed under [MIT + Commons Clause](LICENSE).
+
+- **Allowed:** using, changing and sharing Reji for free. The videos and images you make are yours: sell them, promote your paid app with them, or charge others for making them.
+- **Not allowed:** selling Reji, a modified or renamed version of it, or access to it.
+
+The text in [LICENSE](LICENSE) is what counts. The licences of the bundled fonts and the downloadable voice model are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Reji is an independent project and is not affiliated with Anthropic. Claude is a trademark of Anthropic.

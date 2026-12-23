@@ -875,7 +875,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsInterfaceLanguage => 'Interface language';
 
   @override
-  String get settingsLicense => 'Open source, MIT license';
+  String get settingsLicense => 'Source available, MIT + Commons Clause';
 
   @override
   String get settingsOpenGithub => 'Open on GitHub';

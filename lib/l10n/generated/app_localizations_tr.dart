@@ -854,7 +854,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsInterfaceLanguage => 'Arayüz dili';
 
   @override
-  String get settingsLicense => 'Açık kaynak, MIT lisansı';
+  String get settingsLicense => 'Kaynak kodu açık, MIT + Commons Clause';
 
   @override
   String get settingsOpenGithub => 'GitHub\'da aç';

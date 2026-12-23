@@ -247,7 +247,7 @@
   "settingsOutputFolder": "Çıktı klasörü",
   "settingsGeneral": "Genel",
   "settingsInterfaceLanguage": "Arayüz dili",
-  "settingsLicense": "Açık kaynak, MIT lisansı",
+  "settingsLicense": "Kaynak kodu açık, MIT + Commons Clause",
   "settingsOpenGithub": "GitHub'da aç",
   "settingsVoiceIsOff": "Seslendirme kapalı. Ayarlar'dan açabilirsin.",
   "settingsVoiceUnreadable": "Ses dosyası okunamadı.",

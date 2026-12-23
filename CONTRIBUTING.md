@@ -59,4 +59,6 @@ flutter test
 
 Aynı kontroller pull request'te de çalışır. Yeni bir davranış ekliyorsan testini de ekle. Arayüz değişikliğinde ekran görüntüsü koyarsan incelemesi kolaylaşır.
 
-Katkıların [MIT lisansıyla](LICENSE) yayımlanır.
+## Lisans
+
+Reji [MIT + Commons Clause](LICENSE) ile yayımlanır, yani uygulamanın kendisi satılamaz. Pull request açarak katkını MIT lisansıyla verdiğini kabul edersin. Katkın Reji'nin içinde MIT + Commons Clause ile yayımlanır.

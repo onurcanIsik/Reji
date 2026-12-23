@@ -1583,7 +1583,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLicense.
   ///
   /// In en, this message translates to:
-  /// **'Open source, MIT license'**
+  /// **'Source available, MIT + Commons Clause'**
   String get settingsLicense;
 
   /// No description provided for @settingsOpenGithub.

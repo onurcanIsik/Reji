@@ -8,7 +8,7 @@
 **Flutter uygulaman için tanıtım videosu ve mağaza görselleri. Klasörünü seç, gerisini kendi Claude Code'un yapsın.**
 
 [![CI](https://github.com/onurcanIsik/Reji/actions/workflows/ci.yml/badge.svg)](https://github.com/onurcanIsik/Reji/actions/workflows/ci.yml)
-[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-2EC4B6.svg)](LICENSE)
+[![Lisans: MIT + Commons Clause](https://img.shields.io/badge/lisans-MIT%20%2B%20Commons%20Clause-2EC4B6.svg)](LICENSE)
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-10202B.svg)
 ![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-10202B.svg)
 
@@ -20,7 +20,7 @@
 
 ![Reji'nin video editörü](docs/images/editor.png)
 
-Reji, açık kaynaklı bir macOS uygulaması. Claude projeni inceler, video metnini yazar, uygulamanı simülatörde açıp sahneleri çeker, seslendirir ve kurgular. Sen de olan biteni canlı izler, istediğin yeri elle ya da Claude'a yazarak değiştirirsin.
+Reji, kaynak kodu açık ve ücretsiz bir macOS uygulaması. Claude projeni inceler, video metnini yazar, uygulamanı simülatörde açıp sahneleri çeker, seslendirir ve kurgular. Sen de olan biteni canlı izler, istediğin yeri elle ya da Claude'a yazarak değiştirirsin.
 
 <table>
 <tr>
@@ -159,6 +159,11 @@ Mimari için [docs/mimari.md](docs/mimari.md)'ye, kurallar ve kontroller için [
 
 ## Lisans
 
-Reji [MIT](LICENSE) lisanslıdır. Birlikte gelen yazı tiplerinin ve indirilen ses modelinin lisansları [THIRD_PARTY.md](THIRD_PARTY.md)'de.
+Reji [MIT + Commons Clause](LICENSE) ile lisanslıdır.
+
+- **Serbest:** Reji'yi kullanmak, değiştirmek ve ücretsiz paylaşmak. Yaptığın videolar ve görseller senindir: satabilir, ücretli uygulamanı onlarla tanıtabilir, başkalarına ücretli video hazırlayabilirsin.
+- **Yasak:** Reji'yi, değiştirilmiş ya da adı değişmiş bir sürümünü veya ona erişimi satmak.
+
+Bağlayıcı olan [LICENSE](LICENSE) dosyasındaki metindir. Birlikte gelen yazı tiplerinin ve indirilen ses modelinin lisansları [THIRD_PARTY.md](THIRD_PARTY.md)'de.
 
 Reji bağımsız bir projedir, Anthropic'le bir bağı yoktur. Claude, Anthropic'in ticari markasıdır.
