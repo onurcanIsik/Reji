@@ -12,6 +12,8 @@
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-10202B.svg)
 ![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-10202B.svg)
 
+**Türkçe** · [English](README.en.md)
+
 [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Sorun giderme](#sorun-giderme) · [Nasıl çalışır?](docs/mimari.md) · [Katkı](CONTRIBUTING.md)
 
 </div>
