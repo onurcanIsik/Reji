@@ -7,10 +7,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app/editor_bar.dart';
-import '../../../core/constants/edit_strings.dart';
-import '../../../core/constants/export_strings.dart';
-import '../../../core/constants/shot_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/project.dart';
 import '../../../core/models/shot.dart';
 import '../../../core/models/video_brief.dart';
@@ -107,6 +105,7 @@ class _Canvas extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = shotsProvider(projectId);
     final notifier = ref.read(provider.notifier);
     final state = ref.watch(provider);
@@ -123,7 +122,7 @@ class _Canvas extends ConsumerWidget {
       return SizedBox(
         width: 320,
         child: Text(
-          ShotStrings.empty,
+          l10n.shotsEmpty,
           textAlign: TextAlign.center,
           style: RejiText.body.copyWith(color: context.reji.textMuted),
         ),
@@ -166,9 +165,9 @@ class _TopBar extends ConsumerWidget {
     if (folder == null || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ShotStrings.exported(count)),
+        content: Text(context.l10n.shotsExported(count)),
         action: SnackBarAction(
-          label: ExportStrings.showInFinder,
+          label: context.l10n.exportShowInFinder,
           onPressed: () => unawaited(Process.run('open', [folder])),
         ),
       ),
@@ -177,6 +176,7 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = shotsProvider(project.id);
     final notifier = ref.read(provider.notifier);
     final state = ref.watch(provider);
@@ -184,10 +184,10 @@ class _TopBar extends ConsumerWidget {
 
     return EditorBar(
       title: project.title,
-      subtitle: ShotStrings.title,
+      subtitle: l10n.shotsTitle,
       actions: [
         IconButton(
-          tooltip: EditStrings.undo,
+          tooltip: l10n.editUndo,
           onPressed: state.history.isEmpty ? null : notifier.undo,
           icon: const Icon(Icons.undo),
         ),
@@ -209,14 +209,14 @@ class _TopBar extends ConsumerWidget {
           onPressed: canExport
               ? () => _export(context, ref, isAll: false)
               : null,
-          child: const Text(ShotStrings.exportOne),
+          child: Text(l10n.shotsExportOne),
         ),
         FilledButton(
           onPressed: canExport
               ? () => _export(context, ref, isAll: true)
               : null,
           child: Text(
-            state.isExporting ? ShotStrings.exporting : ShotStrings.exportAll,
+            state.isExporting ? l10n.shotsExporting : l10n.shotsExportAll,
           ),
         ),
       ],

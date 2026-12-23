@@ -5,11 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reji/core/app/reji_app.dart';
 import 'package:reji/core/failure.dart';
 import 'package:reji/core/models/project.dart';
+import 'package:reji/core/models/video_brief.dart';
 import 'package:reji/core/theme/reji_theme.dart';
 import 'package:reji/features/home/repo/home_provider.dart';
 import 'package:reji/features/home/repo/home_repo.dart';
 
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 class _ManyAppsRepo extends HomeRepo {
@@ -22,7 +24,8 @@ class _ManyAppsRepo extends HomeRepo {
         id: i,
         title: 'Çok uzun bir proje başlığı, karta sığmayacak kadar $i',
         app: 'Uygulama $i',
-        format: 'Mağaza görselleri, TR + EN',
+        output: VideoOutput.storeShots,
+        language: VideoLanguage.both,
         status: ProjectStatus.recording,
       ),
   ]);
@@ -33,6 +36,7 @@ Future<void> _pump(WidgetTester tester, Size size, {HomeRepo? repo}) async {
   tester.view.physicalSize = size;
   addTearDown(tester.view.reset);
   final storage = repo == null ? await sampleStorage() : memoryStorage();
+  tester.useSystemLanguage('tr');
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

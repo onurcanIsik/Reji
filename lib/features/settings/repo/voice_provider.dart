@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as p;
 
-import '../../../core/constants/settings_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/services/i_program_service.dart';
 import '../../production/repo/production_provider.dart';
@@ -93,17 +93,27 @@ class VoiceNotifier extends Notifier<VoiceState> {
     await check();
   }
 
+  static const _samples = {
+    VideoLanguage.tr:
+        'Merhaba! Ben videolarını seslendireceğim. Nasıl, beğendin mi?',
+    VideoLanguage.en:
+        'Hi! I will be the voice of your videos. So, how do I sound?',
+  };
+
   Future<void> playSample() async {
     if (state.isSpeaking) return;
     state = VoiceState(setup: state.setup, isSpeaking: true);
     String? problem;
+    final language = L10n.current.localeName == 'tr'
+        ? VideoLanguage.tr
+        : VideoLanguage.en;
     try {
       final file = p.join(Directory.systemTemp.path, 'reji-voice-sample.wav');
       await ref
           .read(naturalVoiceServiceProvider)
           .speak(
-            SettingsStrings.voiceSampleTr,
-            VideoLanguage.tr,
+            _samples[language]!,
+            language,
             file,
             character:
                 (await ref.read(settingsProvider.notifier).saved).character,
@@ -118,7 +128,7 @@ class VoiceNotifier extends Notifier<VoiceState> {
     if (ref.mounted) state = VoiceState(setup: state.setup, error: problem);
   }
 
-  String _explain(Object error) => SettingsStrings.voiceFailed(
+  String _explain(Object error) => L10n.current.settingsVoiceFailed(
     error is ProgramException ? error.message : '$error',
   );
 }

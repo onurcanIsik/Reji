@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/widgets/app_icon_view.dart';
-import '../../../core/widgets/status_dot.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/project.dart';
 import '../../../core/theme/reji_theme.dart';
+import '../../../core/widgets/app_icon_view.dart';
+import '../../../core/widgets/status_dot.dart';
 import '../../edit/widgets/media_thumbnail.dart';
 
 class ProjectCard extends StatelessWidget {
@@ -16,6 +18,7 @@ class ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final muted = RejiText.caption.copyWith(color: c.textMuted);
 
@@ -52,7 +55,7 @@ class ProjectCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    if (project.lengthLabel case final length?)
+                    if (project.length(l10n) case final length?)
                       Positioned(
                         right: RejiSpace.sm,
                         bottom: RejiSpace.sm,
@@ -75,7 +78,7 @@ class ProjectCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '${project.app}, ${project.format}',
+                    '${project.app}, ${project.format(l10n)}',
                     style: muted,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -86,7 +89,7 @@ class ProjectCard extends StatelessWidget {
                   ProjectStatus.recording => c.working,
                   ProjectStatus.ready => c.accent,
                 }),
-                Text(project.status.label, style: muted),
+                Text(project.status.label(l10n), style: muted),
               ],
             ),
           ],

@@ -7,9 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app/editor_bar.dart';
 import '../../../core/app/reji_route.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/edit_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/project.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -21,10 +21,10 @@ import '../../claude/repo/claude_provider.dart';
 import '../../export/view/export_dialog.dart';
 import '../../home/repo/home_provider.dart';
 import '../../production/repo/production_provider.dart';
+import '../../production/widgets/live_work.dart';
 import '../../shots/view/shots_view.dart';
 import '../repo/edit_provider.dart';
 import '../repo/edit_state.dart';
-import '../../production/widgets/live_work.dart';
 import '../widgets/assistant_panel.dart';
 import '../widgets/audio_layer.dart';
 import '../widgets/claude_cursor.dart';
@@ -121,11 +121,12 @@ class _Media extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = editProvider(projectId);
     Future<void> import([List<String>? dropped]) async {
       final isComplete = await ref.read(provider.notifier).importMedia(dropped);
       if (!isComplete && context.mounted) {
-        showFailure(context, const ProjectFailure(EditStrings.notAdded));
+        showFailure(context, ProjectFailure(l10n.editNotAdded));
       }
     }
 
@@ -154,6 +155,7 @@ class _Assistant extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = editProvider(projectId);
     final selected = ref.watch(provider.select((s) => s.selected));
     final claude = ref.watch(claudeProvider);
@@ -175,16 +177,16 @@ class _Assistant extends ConsumerWidget {
       isRunning: claude.running.contains(projectId),
       action:
           ref.watch(provider.select((s) => s.cursor?.action)) ??
-          (work == null ? null : LiveWork.describe(work)),
+          (work == null ? null : LiveWork.describe(work, l10n)),
       details: ClipDetails(projectId),
       onStop: () => notifier.stop(projectId),
       onSend: (message) => notifier.send(
         projectId,
         selected == null
             ? message
-            : EditStrings.about(
+            : l10n.editAbout(
                 message,
-                selected.title,
+                selected.title(l10n),
                 timecode(selected.start),
                 timecode(selected.end),
               ),
@@ -200,6 +202,7 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = editProvider(project.id);
     final notifier = ref.read(provider.notifier);
     final isBilingual = ref.watch(provider.select((s) => s.isBilingual));
@@ -208,10 +211,10 @@ class _TopBar extends ConsumerWidget {
 
     return EditorBar(
       title: project.title,
-      subtitle: EditStrings.videoFormat,
+      subtitle: '1080 × 1920, 30 fps',
       actions: [
         IconButton(
-          tooltip: EditStrings.undo,
+          tooltip: l10n.editUndo,
           onPressed: canUndo ? notifier.undo : null,
           icon: const Icon(Icons.undo),
         ),
@@ -228,11 +231,11 @@ class _TopBar extends ConsumerWidget {
             context,
             rejiRoute<void>(ShotsView(project: project)),
           ),
-          child: const Text(EditStrings.storeShots),
+          child: Text(l10n.editStoreShots),
         ),
         FilledButton(
           onPressed: () => showRejiDialog<void>(context, ExportDialog(project)),
-          child: const Text(AppStrings.export),
+          child: Text(l10n.export),
         ),
       ],
     );

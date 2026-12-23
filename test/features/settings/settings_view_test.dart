@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reji/core/theme/reji_theme.dart';
 import 'package:reji/features/settings/repo/settings_provider.dart';
 import 'package:reji/features/settings/repo/settings_repo.dart';
 import 'package:reji/features/settings/view/settings_view.dart';
 
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 class _FixedFolderRepo extends SettingsRepo {
@@ -34,6 +34,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(980, 1200);
     addTearDown(tester.view.reset);
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -42,10 +43,7 @@ void main() {
             _FixedFolderRepo(memoryStorage()),
           ),
         ],
-        child: MaterialApp(
-          theme: buildRejiTheme(),
-          home: const Scaffold(body: SettingsView()),
-        ),
+        child: testApp(const Scaffold(body: SettingsView())),
       ),
     );
 

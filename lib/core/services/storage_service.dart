@@ -6,8 +6,8 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
-import '../constants/app_strings.dart';
 import '../failure.dart';
+import '../l10n/l10n.dart';
 import 'i_storage_service.dart';
 import 'storage_schema.dart';
 
@@ -82,7 +82,7 @@ extension StorageRun on IStorageService {
     try {
       return Right(await action(await database));
     } on Exception {
-      return const Left(StorageFailure(AppStrings.storageFailed));
+      return Left(StorageFailure(L10n.current.storageFailed));
     }
   }
 }

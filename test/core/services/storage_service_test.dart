@@ -83,7 +83,8 @@ void main() {
       'My App tanıtımı',
     ]);
     expect(projects.last.status, ProjectStatus.draft);
-    expect(projects.last.format, 'Reel, TR');
+    expect(projects.last.output, VideoOutput.reel);
+    expect(projects.last.language, VideoLanguage.tr);
     final rows = await (await storage.database).query('projects');
     expect(rows.first['note'], 'Kısa olsun');
   });

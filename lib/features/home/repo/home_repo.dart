@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 
-import '../../../core/constants/new_video_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/project.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
@@ -41,7 +41,12 @@ class HomeRepo {
         );
         final id = await db.insert('projects', {
           'app_id': appId,
-          'title': NewVideoStrings.titleFor(brief.app.name, earlier.length + 1),
+          'title': earlier.isEmpty
+              ? L10n.current.newVideoTitle(brief.app.name)
+              : L10n.current.newVideoTitleNumbered(
+                  brief.app.name,
+                  earlier.length + 1,
+                ),
           'output': brief.output.name,
           'language': brief.language.name,
           'narration': brief.narration.name,
@@ -79,7 +84,7 @@ class HomeRepo {
       iconPath: row['icon_path'] as String?,
       cover: cover,
       output: output,
-      format: '${output.label}, ${language.label}',
+      language: language,
       status: ProjectStatus.values.byName(row['status']! as String),
       duration: Duration(milliseconds: row['duration_ms']! as int),
       frameCount: row['frame_count'] as int?,

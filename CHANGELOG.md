@@ -6,6 +6,7 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/)'a dayanır.
 
 ### Eklendi
 
+- **İngilizce arayüz:** Reji, Mac'in dilini izler. Dil Ayarlar → Genel'den de seçilebilir.
 - **Mağaza görseli editörü:** yazı, telefon ve resim katmanları, yedi yazı tipi ve kendi yazı tipini yükleme, renkler, hazır düzenler, 3D telefon, tek tek ya da topluca dışa aktarma.
 - **Gerçekçi seslendirme:** Mac'inde çalışan VoxCPM2 ile Türkçe ve İngilizce dört ses. Videolarda yayımlanabilir.
 - **Elle kurgu:** klipleri sürükleme ve kırpma, boşluk kapatma, yazı, geçiş ve seslendirme ekleme, renk, hareket ve ses düzeyi ayarları.

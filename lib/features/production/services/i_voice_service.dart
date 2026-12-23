@@ -1,35 +1,36 @@
-import '../../../core/constants/settings_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/video_brief.dart';
 
 /// Who reads. The voices are made up and belong to nobody.
 enum VoiceCharacter {
   defne(
-    SettingsStrings.defne,
     'A young woman with a warm, friendly and natural voice, smiling, speaking '
     'like in a modern app commercial',
   ),
   mert(
-    SettingsStrings.mert,
     'A man in his early thirties with a low-pitched masculine voice, warm, '
     'confident and natural, speaking like in a modern app commercial',
   ),
   derya(
-    SettingsStrings.derya,
     'An energetic and cheerful young woman, bright and lively voice, excited '
     'to tell a friend about something new',
   ),
   kaan(
-    SettingsStrings.kaan,
     'A calm middle-aged man with a deep, soft and trustworthy voice, speaking '
     'slowly like a documentary narrator',
   );
 
-  const VoiceCharacter(this.label, this.description);
-
-  final String label;
+  const VoiceCharacter(this.description);
 
   /// Read by the voice model.
   final String description;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    defne => l10n.settingsDefne,
+    mert => l10n.settingsMert,
+    derya => l10n.settingsDerya,
+    kaan => l10n.settingsKaan,
+  };
 }
 
 /// Reads text aloud into a file. Failures are a `ProgramException`.

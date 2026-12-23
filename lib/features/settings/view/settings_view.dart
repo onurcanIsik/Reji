@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reji_core/reji_core.dart';
 
 import '../../../core/app/screen_bar.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/settings_strings.dart';
+import '../../../core/constants/app_names.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/utils/paths.dart';
 import '../../../core/widgets/copy_button.dart';
@@ -24,6 +24,7 @@ class SettingsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final state = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
 
@@ -32,35 +33,35 @@ class SettingsView extends ConsumerWidget {
 
     final groups = [
       SettingsGroup(
-        title: SettingsStrings.connection,
+        title: l10n.settingsConnection,
         rows: [
           SettingsRow(
-            title: AppStrings.claudeCode,
-            subtitle: SettingsStrings.privacy,
+            title: AppNames.claudeCode,
+            subtitle: l10n.settingsPrivacy,
             trailing: StatusLabel(switch (claude.setup) {
-              ClaudeSetup.checking => SettingsStrings.checking,
-              ClaudeSetup.ready => AppStrings.ready,
-              ClaudeSetup.noClaude => SettingsStrings.notInstalled,
-              ClaudeSetup.noBridge => AppStrings.bridgeMissing,
+              ClaudeSetup.checking => l10n.settingsChecking,
+              ClaudeSetup.ready => l10n.ready,
+              ClaudeSetup.noClaude => l10n.settingsNotInstalled,
+              ClaudeSetup.noBridge => l10n.bridgeMissing,
             }, active: claude.setup == ClaudeSetup.ready),
           ),
           SettingsRow(
             title: SettingsRepo.mcpCommand,
             titleStyle: RejiText.mono,
-            subtitle: SettingsStrings.terminalNote,
+            subtitle: l10n.settingsTerminalNote,
             trailing: CopyButton(SettingsRepo.mcpCommand),
           ),
         ],
       ),
       SettingsGroup(
-        title: SettingsStrings.permissions,
+        title: l10n.settingsPermissions,
         rows: [
           for (final permission in ClaudePermission.values)
             SettingsRow(
-              title: permission.title,
-              subtitle: permission.description,
+              title: permission.title(l10n),
+              subtitle: permission.description(l10n),
               trailing: RejiSwitch(
-                label: permission.title,
+                label: permission.title(l10n),
                 value: state.permissions.contains(permission),
                 onChanged: (allowed) =>
                     notifier.setPermission(permission, allowed),
@@ -69,51 +70,51 @@ class SettingsView extends ConsumerWidget {
         ],
       ),
       SettingsGroup(
-        title: SettingsStrings.tools,
+        title: l10n.settingsTools,
         rows: [
           for (final tool in LocalTool.values)
             SettingsRow(
-              title: tool.label,
-              subtitle: tool.purpose,
+              title: tool.label(l10n),
+              subtitle: tool.purpose(l10n),
               trailing: StatusLabel(switch (claude.tools[tool]) {
-                true => AppStrings.ready,
-                false => SettingsStrings.notInstalled,
-                null => SettingsStrings.checking,
+                true => l10n.ready,
+                false => l10n.settingsNotInstalled,
+                null => l10n.settingsChecking,
               }, active: claude.tools[tool] ?? false),
             ),
           SettingsRow(
-            title: SettingsStrings.outputFolder,
+            title: l10n.settingsOutputFolder,
             subtitle: displayPath(state.outputFolder),
             trailing: OutlinedButton(
               onPressed: notifier.changeOutputFolder,
-              child: const Text(AppStrings.change),
+              child: Text(l10n.change),
             ),
           ),
         ],
       ),
       SettingsGroup(
-        title: SettingsStrings.voiceover,
+        title: l10n.settingsVoiceover,
         rows: [
           SettingsRow(
-            title: SettingsStrings.voiceover,
-            subtitle: state.voice.description,
+            title: l10n.settingsVoiceover,
+            subtitle: state.voice.description(l10n),
             trailing: RejiSelect(
               width: 200,
-              options: {for (final v in VoiceOption.values) v: v.label},
+              options: {for (final v in VoiceOption.values) v: v.label(l10n)},
               selected: state.voice,
               onSelected: notifier.setVoice,
             ),
           ),
           if (state.voice == VoiceOption.natural) ...[
             SettingsRow(
-              title: SettingsStrings.voiceModel,
-              subtitle: voice.error ?? SettingsStrings.voiceModelNote,
+              title: l10n.settingsVoiceModel,
+              subtitle: voice.error ?? l10n.settingsVoiceModelNote,
               trailing: _VoiceModel(voice),
             ),
             if (voice.setup == VoiceSetup.ready)
               SettingsRow(
-                title: SettingsStrings.character,
-                subtitle: SettingsStrings.characterNote,
+                title: l10n.settingsCharacter,
+                subtitle: l10n.settingsCharacterNote,
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   spacing: RejiSpace.sm,
@@ -124,14 +125,14 @@ class SettingsView extends ConsumerWidget {
                           : ref.read(voiceProvider.notifier).playSample,
                       child: Text(
                         voice.isSpeaking
-                            ? SettingsStrings.preparing
-                            : SettingsStrings.listen,
+                            ? l10n.settingsPreparing
+                            : l10n.settingsListen,
                       ),
                     ),
                     RejiSelect(
                       width: 200,
                       options: {
-                        for (final v in VoiceCharacter.values) v: v.label,
+                        for (final v in VoiceCharacter.values) v: v.label(l10n),
                       },
                       selected: state.character,
                       onSelected: notifier.setCharacter,
@@ -143,14 +144,27 @@ class SettingsView extends ConsumerWidget {
         ],
       ),
       SettingsGroup(
-        title: SettingsStrings.general,
+        title: l10n.settingsGeneral,
         rows: [
           SettingsRow(
-            title: SettingsStrings.version(SettingsRepo.version),
-            subtitle: SettingsStrings.license,
+            title: l10n.settingsInterfaceLanguage,
+            trailing: RejiSelect<Locale?>(
+              width: 200,
+              options: {
+                null: l10n.settingsSystemLanguage,
+                for (final locale in AppLocalizations.supportedLocales)
+                  locale: lookupAppLocalizations(locale).languageName,
+              },
+              selected: state.locale,
+              onSelected: notifier.setLocale,
+            ),
+          ),
+          SettingsRow(
+            title: '${AppNames.reji} ${SettingsRepo.version}',
+            subtitle: l10n.settingsLicense,
             trailing: OutlinedButton(
               onPressed: notifier.openRepository,
-              child: const Text(SettingsStrings.openGithub),
+              child: Text(l10n.settingsOpenGithub),
             ),
           ),
         ],
@@ -159,7 +173,7 @@ class SettingsView extends ConsumerWidget {
 
     return Column(
       children: [
-        const ScreenBar(title: AppStrings.settings),
+        ScreenBar(title: l10n.settings),
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
@@ -197,37 +211,29 @@ class _VoiceModel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final notifier = ref.read(voiceProvider.notifier);
     return switch (voice.setup) {
-      VoiceSetup.checking => const StatusLabel(
-        SettingsStrings.checking,
+      VoiceSetup.checking => StatusLabel(l10n.settingsChecking, active: false),
+      VoiceSetup.unsupported => StatusLabel(
+        l10n.settingsNeedsAppleSilicon,
         active: false,
       ),
-      VoiceSetup.unsupported => const StatusLabel(
-        SettingsStrings.needsAppleSilicon,
-        active: false,
-      ),
-      VoiceSetup.noTools => const StatusLabel(
-        SettingsStrings.needsUv,
-        active: false,
-      ),
-      VoiceSetup.ready => const StatusLabel(AppStrings.ready, active: true),
+      VoiceSetup.noTools => StatusLabel(l10n.settingsNeedsUv, active: false),
+      VoiceSetup.ready => StatusLabel(l10n.ready, active: true),
       VoiceSetup.missing => OutlinedButton(
         onPressed: notifier.install,
-        child: const Text(SettingsStrings.download),
+        child: Text(l10n.settingsDownload),
       ),
       VoiceSetup.installing => Row(
         mainAxisSize: MainAxisSize.min,
         spacing: RejiSpace.sm,
         children: [
           Text(
-            SettingsStrings.downloading(voice.progress),
+            l10n.settingsDownloading((voice.progress * 100).floor()),
             style: RejiText.body,
           ),
-          OutlinedButton(
-            onPressed: notifier.cancel,
-            child: const Text(AppStrings.cancel),
-          ),
+          OutlinedButton(onPressed: notifier.cancel, child: Text(l10n.cancel)),
         ],
       ),
     };

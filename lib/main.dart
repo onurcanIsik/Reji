@@ -7,7 +7,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'core/app/reji_app.dart';
-import 'core/constants/app_strings.dart';
+import 'core/constants/app_names.dart';
 import 'features/claude/repo/claude_provider.dart';
 import 'features/export/services/render_service.dart';
 import 'features/production/repo/production_provider.dart';
@@ -15,7 +15,7 @@ import 'features/production/repo/production_provider.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
-  WindowManager.instance.getCurrent()?.title = AppStrings.appName;
+  WindowManager.instance.getCurrent()?.title = AppNames.reji;
   final container = ProviderContainer();
   AppLifecycleListener(
     onExitRequested: () async {

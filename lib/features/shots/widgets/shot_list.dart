@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/shot_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../repo/shots_provider.dart';
 import 'shot_pictures.dart';
@@ -14,6 +13,7 @@ class ShotList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final c = context.reji;
     final provider = shotsProvider(projectId);
     final notifier = ref.read(provider.notifier);
@@ -30,7 +30,7 @@ class ShotList extends ConsumerWidget {
           child: OutlinedButton.icon(
             onPressed: state.isLoaded ? notifier.add : null,
             icon: const Icon(Icons.add),
-            label: const Text(ShotStrings.add),
+            label: Text(l10n.shotsAdd),
           ),
         ),
         Expanded(
@@ -60,7 +60,7 @@ class ShotList extends ConsumerWidget {
                       child: Semantics(
                         button: true,
                         selected: isSelected,
-                        label: '${ShotStrings.image} ${i + 1}',
+                        label: '${l10n.shotsImage} ${i + 1}',
                         child: GestureDetector(
                           onTap: () => notifier.select(shot.id),
                           child: Container(
@@ -106,30 +106,30 @@ class ShotList extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
-                  tooltip: ShotStrings.moveLeft,
+                  tooltip: l10n.shotsMoveLeft,
                   onPressed: index > 0 ? () => notifier.move(-1) : null,
                   icon: const Icon(Icons.arrow_upward),
                 ),
                 IconButton(
-                  tooltip: ShotStrings.moveRight,
+                  tooltip: l10n.shotsMoveRight,
                   onPressed: index < state.shots.length - 1
                       ? () => notifier.move(1)
                       : null,
                   icon: const Icon(Icons.arrow_downward),
                 ),
                 IconButton(
-                  tooltip: ShotStrings.duplicate,
+                  tooltip: l10n.shotsDuplicate,
                   onPressed: notifier.duplicate,
                   icon: const Icon(Icons.copy_outlined),
                 ),
                 if (state.isBilingual)
                   IconButton(
-                    tooltip: ShotStrings.copyLanguage,
+                    tooltip: l10n.shotsCopyLanguage,
                     onPressed: notifier.copyToOtherLanguage,
                     icon: const Icon(Icons.translate),
                   ),
                 IconButton(
-                  tooltip: AppStrings.delete,
+                  tooltip: l10n.delete,
                   onPressed: notifier.delete,
                   icon: const Icon(Icons.delete_outline),
                 ),

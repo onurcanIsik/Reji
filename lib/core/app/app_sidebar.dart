@@ -5,7 +5,8 @@ import '../../features/claude/repo/claude_provider.dart';
 import '../../features/claude/repo/claude_state.dart';
 import '../../features/claude/services/i_claude_service.dart';
 import '../brand/reji_logos.dart';
-import '../constants/app_strings.dart';
+import '../constants/app_names.dart';
+import '../l10n/l10n.dart';
 import '../theme/reji_theme.dart';
 import '../widgets/status_dot.dart';
 import 'app_section.dart';
@@ -43,7 +44,7 @@ class AppSidebar extends StatelessWidget {
                 RejiLogos.horizontalOnDark,
                 width: 86,
                 filterQuality: FilterQuality.medium,
-                semanticLabel: AppStrings.appName,
+                semanticLabel: AppNames.reji,
               ),
             ),
           ),
@@ -100,7 +101,7 @@ class _NavRow extends StatelessWidget {
                 children: [
                   NavIcon(section, color: color),
                   Text(
-                    section.label,
+                    section.label(context.l10n),
                     style: RejiText.bodyStrong.copyWith(color: color),
                   ),
                 ],
@@ -116,8 +117,16 @@ class _NavRow extends StatelessWidget {
 class _ClaudeStatus extends ConsumerWidget {
   const _ClaudeStatus();
 
+  static String _lastActivity(int minutes, AppLocalizations l10n) =>
+      switch (minutes) {
+        0 => l10n.activityNow,
+        < 60 => l10n.activityMinutes(minutes),
+        _ => l10n.activityHours(minutes ~/ 60),
+      };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final c = context.reji;
     final claude = ref.watch(claudeProvider);
 
@@ -141,20 +150,20 @@ class _ClaudeStatus extends ConsumerWidget {
               children: [
                 Text(
                   claude.running.isNotEmpty
-                      ? AppStrings.claudeWorking
+                      ? l10n.claudeWorking
                       : switch (claude.setup) {
-                          ClaudeSetup.checking => AppStrings.claudeChecking,
-                          ClaudeSetup.ready => AppStrings.claudeReady,
-                          ClaudeSetup.noClaude => AppStrings.claudeMissing,
-                          ClaudeSetup.noBridge => AppStrings.bridgeMissing,
+                          ClaudeSetup.checking => l10n.claudeChecking,
+                          ClaudeSetup.ready => l10n.claudeReady,
+                          ClaudeSetup.noClaude => l10n.claudeMissing,
+                          ClaudeSetup.noBridge => l10n.bridgeMissing,
                         },
                   style: RejiText.bodyStrong,
                 ),
                 Text(switch (claude) {
-                  ClaudeState(isPortTaken: true) => AppStrings.portTaken,
+                  ClaudeState(isPortTaken: true) => l10n.portTaken,
                   ClaudeState(minutesSinceCall: final minutes?) =>
-                    AppStrings.lastActivity(minutes),
-                  _ => AppStrings.noActivity,
+                    _lastActivity(minutes, l10n),
+                  _ => l10n.noActivity,
                 }, style: RejiText.caption.copyWith(color: c.textMuted)),
               ],
             ),

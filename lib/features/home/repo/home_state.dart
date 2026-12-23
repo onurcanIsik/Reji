@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/project.dart';
 import '../../../core/utils/search_key.dart';
 
@@ -28,7 +30,8 @@ class HomeState extends Equatable {
     return [
       for (final p in projects)
         if ((selectedApp == null || p.app == selectedApp) &&
-            searchKey('${p.title} ${p.app} ${p.format}').contains(key))
+            searchKey('${p.title} ${p.app} ${p.format(L10n.current)}')
+                .contains(key))
           p,
     ];
   }

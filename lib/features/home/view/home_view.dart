@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app/reji_route.dart';
 import '../../../core/app/screen_bar.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/home_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/project.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -24,18 +23,19 @@ class HomeView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final state = ref.watch(homeProvider);
     final notifier = ref.read(homeProvider.notifier);
 
     return Column(
       children: [
         ScreenBar(
-          title: AppStrings.projects,
+          title: l10n.projects,
           filter: state.apps.isEmpty
               ? null
               : RejiSegments<String?>(
                   options: {
-                    null: HomeStrings.all,
+                    null: l10n.homeAll,
                     for (final app in state.apps) app: app,
                   },
                   selected: state.selectedApp,
@@ -46,7 +46,7 @@ class HomeView extends ConsumerWidget {
             FilledButton.icon(
               onPressed: () => startVideo(context, ref),
               icon: const Icon(Icons.add, size: RejiSize.icon),
-              label: const Text(AppStrings.newVideo),
+              label: Text(l10n.newVideo),
             ),
           ],
         ),
@@ -56,7 +56,7 @@ class HomeView extends ConsumerWidget {
               : state.failure != null
               ? _Message(state.failure!.message)
               : state.projects.isEmpty
-              ? const _Message(HomeStrings.empty)
+              ? _Message(l10n.homeEmpty)
               : _ProjectGrid(
                   state.visibleProjects,
                   onDelete: (project) async {
@@ -79,7 +79,8 @@ class _ProjectGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (projects.isEmpty) return const _Message(HomeStrings.noMatch);
+    final l10n = context.l10n;
+    if (projects.isEmpty) return _Message(l10n.homeNoMatch);
 
     return GridView.builder(
       padding: const EdgeInsets.all(RejiSpace.xxl),
@@ -92,7 +93,7 @@ class _ProjectGrid extends StatelessWidget {
       itemCount: projects.length,
       itemBuilder: (context, index) => DeleteMenu(
         name: projects[index].title,
-        note: HomeStrings.deleteNote,
+        note: l10n.homeDeleteNote,
         onDelete: () => onDelete(projects[index]),
         child: ProjectCard(
           projects[index],

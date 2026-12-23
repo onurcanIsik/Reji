@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:reji_core/reji_core.dart';
 
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/production_step.dart';
 import '../../../core/theme/reji_theme.dart';
 
@@ -52,14 +54,17 @@ class _StepRow extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Text(step.stage.title, style: RejiText.bodyStrong),
+                child: Text(
+                  step.stage.label(context.l10n),
+                  style: RejiText.bodyStrong,
+                ),
               ),
             ],
           ),
           Padding(
             padding: const EdgeInsets.only(left: 27),
             child: Text(
-              step.detail,
+              step.detail ?? context.l10n.productionWaiting,
               style: RejiText.caption.copyWith(color: c.textMuted),
             ),
           ),

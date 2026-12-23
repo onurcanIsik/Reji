@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_strings.dart';
+import '../l10n/l10n.dart';
 import '../theme/reji_theme.dart';
 import 'reji_dialog.dart';
 
@@ -30,11 +30,11 @@ class DeleteMenu extends StatelessWidget {
         overlay.globalToLocal(position) & Size.zero,
         Offset.zero & overlay.size,
       ),
-      items: const [
+      items: [
         PopupMenuItem(
           value: true,
           height: RejiSize.control,
-          child: Text(AppStrings.delete, style: RejiText.body),
+          child: Text(context.l10n.delete, style: RejiText.body),
         ),
       ],
     );
@@ -61,17 +61,17 @@ class _ConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => RejiDialog(
-    title: AppStrings.deleteTitle(name),
+    title: context.l10n.deleteTitle(name),
     width: 460,
-    note: AppStrings.cannotUndo,
+    note: context.l10n.cannotUndo,
     actions: [
       OutlinedButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text(AppStrings.cancel),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(
         onPressed: () => Navigator.pop(context, true),
-        child: const Text(AppStrings.delete),
+        child: Text(context.l10n.delete),
       ),
     ],
     child: Text(note, style: RejiText.body),

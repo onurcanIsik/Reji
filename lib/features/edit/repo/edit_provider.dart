@@ -5,8 +5,8 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/edit_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/timeline_edits.dart';
 import '../../../core/models/video_brief.dart';
@@ -119,7 +119,7 @@ class EditNotifier extends Notifier<EditState> {
     if (before == null) {
       final start = TimeTarget(clip.track, clip.start);
       if (clip.track == TimelineTrack.video) {
-        const action = EditStrings.addingClip;
+        final action = L10n.current.editAddingClip;
         final source = MediaTarget(clip.label);
         await _point(EditCursor(target: source, action: action));
         await _point(
@@ -251,22 +251,22 @@ class EditNotifier extends Notifier<EditState> {
   }
 
   String _describe(TimelineClip? before, TimelineClip? after) {
-    if (after == null) return EditStrings.deleting;
+    if (after == null) return L10n.current.editDeleting;
     if (before == null) {
       return switch (after.track) {
-        TimelineTrack.video => EditStrings.addingClip,
-        TimelineTrack.text => EditStrings.addingText,
-        TimelineTrack.transition => EditStrings.addingTransition,
-        TimelineTrack.narration => EditStrings.addingVoice,
-        TimelineTrack.music => EditStrings.addingMusic,
+        TimelineTrack.video => L10n.current.editAddingClip,
+        TimelineTrack.text => L10n.current.editAddingText,
+        TimelineTrack.transition => L10n.current.editAddingTransition,
+        TimelineTrack.narration => L10n.current.editAddingVoice,
+        TimelineTrack.music => L10n.current.editAddingMusic,
       };
     }
     if (before.start == after.start && before.end == after.end) {
-      return EditStrings.changing;
+      return L10n.current.editChanging;
     }
     return (before.length - after.length).abs() < 0.001
-        ? EditStrings.moving
-        : EditStrings.trimming;
+        ? L10n.current.editMoving
+        : L10n.current.editTrimming;
   }
 
   void togglePlay() {
@@ -568,7 +568,7 @@ class EditNotifier extends Notifier<EditState> {
     } on ProgramException catch (error) {
       _fail(error.message);
     } on FileSystemException {
-      _fail(EditStrings.notAdded);
+      _fail(L10n.current.editNotAdded);
     } finally {
       if (ref.mounted) state = state.copyWith(isSpeechRunning: false);
     }

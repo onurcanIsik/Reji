@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/edit_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/timeline_edits.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -64,6 +64,7 @@ class _Toolbar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = editProvider(projectId);
     final c = context.reji;
     final notifier = ref.read(provider.notifier);
@@ -96,34 +97,32 @@ class _Toolbar extends ConsumerWidget {
       child: Row(
         children: [
           IconButton(
-            tooltip: EditStrings.split,
+            tooltip: l10n.editSplit,
             onPressed: canSplit ? notifier.splitSelected : null,
             icon: const SplitIcon(),
           ),
           IconButton(
             key: isPointed ? spotKey : null,
-            tooltip: AppStrings.delete,
+            tooltip: l10n.delete,
             onPressed: hasSelection ? notifier.deleteSelected : null,
             icon: const Icon(Icons.delete_outline),
           ),
           IconButton(
-            tooltip: EditStrings.closeGaps,
+            tooltip: l10n.editCloseGaps,
             onPressed: hasGaps ? notifier.closeGaps : null,
             icon: const Icon(Icons.compress),
           ),
           const SizedBox(width: RejiSpace.sm),
           _AddButton(
-            label: EditStrings.addText,
-            onPressed: () => notifier.addText(EditStrings.newText),
+            label: l10n.editAddText,
+            onPressed: () => notifier.addText(l10n.editNewText),
           ),
           _AddButton(
-            label: EditStrings.addTransition,
+            label: l10n.editAddTransition,
             onPressed: hasFreeCut ? notifier.addTransition : null,
           ),
           _AddButton(
-            label: isSpeechRunning
-                ? EditStrings.speaking
-                : EditStrings.addSpeech,
+            label: isSpeechRunning ? l10n.editSpeaking : l10n.editAddSpeech,
             onPressed: isSpeechRunning
                 ? null
                 : () async {
@@ -136,10 +135,7 @@ class _Toolbar extends ConsumerWidget {
                   },
           ),
           const Spacer(),
-          Text(
-            EditStrings.zoom,
-            style: RejiText.body.copyWith(color: c.textSoft),
-          ),
+          Text(l10n.editZoom, style: RejiText.body.copyWith(color: c.textSoft)),
           SizedBox(
             width: 130,
             child: SliderTheme(
@@ -159,7 +155,7 @@ class _Toolbar extends ConsumerWidget {
                 value: zoom,
                 onChanged: notifier.setZoom,
                 semanticFormatterCallback: (value) =>
-                    EditStrings.zoomPercent(value),
+                    '${l10n.editZoom} ${l10n.percent((value * 100).round())}',
               ),
             ),
           ),
@@ -199,6 +195,7 @@ class _TrackHeaders extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = editProvider(projectId);
     final c = context.reji;
     final disabled = ref.watch(provider.select((s) => s.disabledTracks));
@@ -219,12 +216,14 @@ class _TrackHeaders extends ConsumerWidget {
                 padding: const EdgeInsets.only(left: 14, right: 6),
                 child: Row(
                   children: [
-                    Expanded(child: Text(track.label, style: RejiText.body)),
+                    Expanded(
+                      child: Text(track.label(l10n), style: RejiText.body),
+                    ),
                     if (track != TimelineTrack.transition)
                       IconButton(
                         tooltip: disabled.contains(track)
-                            ? EditStrings.showTrack(track.label)
-                            : EditStrings.hideTrack(track.label),
+                            ? l10n.editShowTrack(track.label(l10n))
+                            : l10n.editHideTrack(track.label(l10n)),
                         onPressed: () => notifier.toggleTrack(track),
                         icon: Icon(
                           _icon(track, disabled.contains(track)),

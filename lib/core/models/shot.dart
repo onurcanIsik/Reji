@@ -2,12 +2,11 @@ import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
-import '../constants/shot_strings.dart';
 import 'video_brief.dart';
 
 enum ShotSize {
-  appStore(ShotStrings.appStore, 1290, 2796, 'app-store'),
-  googlePlay(ShotStrings.googlePlay, 1080, 1920, 'google-play');
+  appStore('App Store', 1290, 2796, 'app-store'),
+  googlePlay('Google Play', 1080, 1920, 'google-play');
 
   const ShotSize(this.label, this.width, this.height, this.folder);
 
@@ -129,13 +128,6 @@ class ShotLayer extends Equatable {
 
   /// Round corners of an image, from 0 to 1.
   final double radius;
-
-  String get title => switch (kind) {
-    LayerKind.text when text.trim().isNotEmpty => text.replaceAll('\n', ' '),
-    LayerKind.text => ShotStrings.text,
-    LayerKind.phone => ShotStrings.phone,
-    LayerKind.image => ShotStrings.image,
-  };
 
   ShotLayer copyWith({
     String? id,

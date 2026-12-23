@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_strings.dart';
+import '../l10n/l10n.dart';
 import '../theme/reji_theme.dart';
 
 Future<T?> showRejiDialog<T>(BuildContext context, Widget dialog) => showDialog(
@@ -29,6 +29,7 @@ class RejiDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final line = BorderSide(color: c.line);
 
@@ -53,7 +54,7 @@ class RejiDialog extends StatelessWidget {
                 children: [
                   Expanded(child: Text(title, style: RejiText.section)),
                   IconButton(
-                    tooltip: AppStrings.close,
+                    tooltip: l10n.close,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close),
                   ),

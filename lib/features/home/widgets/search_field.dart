@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/home_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 
 class SearchField extends StatelessWidget {
@@ -15,6 +15,7 @@ class SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SizedBox(
       width: 170,
       height: RejiSize.control,
@@ -24,7 +25,7 @@ class SearchField extends StatelessWidget {
         style: RejiText.body,
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
-          hintText: HomeStrings.search,
+          hintText: l10n.homeSearch,
           contentPadding: EdgeInsets.zero,
           prefixIcon: Icon(
             Icons.search,

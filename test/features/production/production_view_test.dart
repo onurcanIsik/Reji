@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reji/core/models/project.dart';
+import 'package:reji/core/models/video_brief.dart';
 import 'package:reji/core/theme/reji_theme.dart';
 import 'package:reji/features/claude/repo/claude_provider.dart';
 import 'package:reji/features/edit/view/edit_view.dart';
@@ -10,6 +11,7 @@ import 'package:reji_core/reji_core.dart';
 
 import '../../helpers/fake_claude.dart';
 import '../../helpers/fake_recorder.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 void main() {
@@ -18,6 +20,7 @@ void main() {
     tester.view.physicalSize = RejiSize.minWindow;
     addTearDown(tester.view.reset);
     final storage = await sampleStorage();
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -25,14 +28,13 @@ void main() {
           FakeClaude().asOverride,
           FakeRecorder().asOverride,
         ],
-        child: MaterialApp(
-          theme: buildRejiTheme(),
-          home: const ProductionView(
+        child: testApp(
+          const ProductionView(
             project: Project(
               id: 1,
               title: 'Tanıtım',
               app: 'Damla',
-              format: 'Reel, TR',
+              language: VideoLanguage.tr,
               status: ProjectStatus.recording,
             ),
           ),

@@ -10,7 +10,6 @@ import 'package:reji/core/models/shot_layouts.dart';
 import 'package:reji/core/models/timeline.dart';
 import 'package:reji/core/models/video_brief.dart';
 import 'package:reji/core/services/storage_service.dart';
-import 'package:reji/core/theme/reji_theme.dart';
 import 'package:reji/features/settings/repo/settings_provider.dart';
 import 'package:reji/features/settings/repo/settings_repo.dart';
 import 'package:reji/features/shots/repo/shots_provider.dart';
@@ -21,6 +20,7 @@ import 'package:reji/features/shots/widgets/shot_canvas.dart';
 import '../../helpers/fake_claude.dart';
 import '../../helpers/fake_recorder.dart';
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 class _Paths extends PathProviderPlatform {
@@ -183,13 +183,11 @@ void main() {
       ..physicalSize = const Size(1400, 900)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
-          theme: buildRejiTheme(),
-          home: const ShotsView(project: sampleProject),
-        ),
+        child: testApp(const ShotsView(project: sampleProject)),
       ),
     );
     // Files are really read between the frames.

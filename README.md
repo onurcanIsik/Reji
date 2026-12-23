@@ -104,6 +104,8 @@ Her şey hazırsa sol altta **Claude Code hazır** yazar.
 5. **Mağaza görselleri**'ne basıp görselleri düzenle.
 6. **Dışa aktar**. Dosyalar varsayılan olarak `~/Movies/Reji` klasörüne kaydedilir.
 
+Arayüz Türkçe ve İngilizce. Reji, Mac'inin dilini izler: Mac'in Türkçeyse Türkçe, değilse İngilizce açılır. **Ayarlar → Genel**'den değiştirebilirsin. Claude, ona hangi dilde yazarsan o dilde yanıt verir.
+
 Kullanım, kendi Claude hesabının limitinden düşer.
 
 ![Mağaza görseli editörü](docs/images/magaza-editoru.png)

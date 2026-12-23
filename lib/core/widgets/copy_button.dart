@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../constants/app_strings.dart';
+import '../l10n/l10n.dart';
 
 class CopyButton extends HookWidget {
   const CopyButton(this.text, {super.key});
@@ -11,6 +11,7 @@ class CopyButton extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final copied = useState(false);
 
     return OutlinedButton(
@@ -18,7 +19,7 @@ class CopyButton extends HookWidget {
         await Clipboard.setData(ClipboardData(text: text));
         if (context.mounted) copied.value = true;
       },
-      child: Text(copied.value ? AppStrings.copied : AppStrings.copy),
+      child: Text(copied.value ? l10n.copied : l10n.copy),
     );
   }
 }

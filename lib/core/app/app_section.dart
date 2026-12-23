@@ -1,11 +1,13 @@
-import '../constants/app_strings.dart';
+import '../l10n/l10n.dart';
 
 enum AppSection {
-  projects(AppStrings.projects),
-  apps(AppStrings.apps),
-  settings(AppStrings.settings);
+  projects,
+  apps,
+  settings;
 
-  const AppSection(this.label);
-
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    projects => l10n.projects,
+    apps => l10n.apps,
+    settings => l10n.settings,
+  };
 }

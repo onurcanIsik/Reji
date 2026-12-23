@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/new_video_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/widgets/app_icon_view.dart';
 import '../../../core/widgets/settings_group.dart';
@@ -13,6 +14,7 @@ class ProjectSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final app = state.app;
     final muted = RejiText.caption.copyWith(color: c.textMuted);
@@ -29,7 +31,7 @@ class ProjectSummary extends StatelessWidget {
           ? Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                state.failure?.message ?? NewVideoStrings.pickFolderHint,
+                state.failure?.message ?? l10n.newVideoPickFolderHint,
                 style: RejiText.body.copyWith(
                   color: state.failure == null ? c.textMuted : c.recording,
                 ),
@@ -51,7 +53,7 @@ class ProjectSummary extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        app.summary,
+                        app.summary(l10n),
                         style: muted,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -60,7 +62,7 @@ class ProjectSummary extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: RejiSpace.sm),
-                const StatusLabel(NewVideoStrings.recognized),
+                StatusLabel(l10n.newVideoRecognized),
               ],
             ),
     );

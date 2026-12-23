@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../constants/shot_strings.dart';
 import '../theme/reji_theme.dart';
 
 String colorCode(int color) =>
@@ -254,7 +253,7 @@ class _Picker extends HookWidget {
               FilteringTextInputFormatter.allow(RegExp('[#0-9a-fA-F]')),
             ],
             decoration: const InputDecoration(
-              hintText: ShotStrings.hexHint,
+              hintText: '#RRGGBB',
               counterText: '',
             ),
             onChanged: (text) {

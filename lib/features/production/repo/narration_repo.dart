@@ -1,6 +1,6 @@
 import 'package:path/path.dart' as p;
 
-import '../../../core/constants/settings_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/services/i_program_service.dart';
@@ -36,7 +36,7 @@ class NarrationRepo {
     VideoLanguage language,
   ) async {
     final kind = await this.kind;
-    if (kind == null) throw const ProgramException(SettingsStrings.voiceIsOff);
+    if (kind == null) throw ProgramException(L10n.current.settingsVoiceIsOff);
     final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
     final name = 'ses-${language.name}-$stamp.wav';
     final path = p.join(await projectSubfolder(projectId, 'sounds'), name);
@@ -48,7 +48,7 @@ class NarrationRepo {
     );
     final length = await _render.measure(path);
     if (length == null) {
-      throw const ProgramException(SettingsStrings.voiceUnreadable);
+      throw ProgramException(L10n.current.settingsVoiceUnreadable);
     }
     return MediaItem(name: name, kind: kind, path: path, length: length);
   }

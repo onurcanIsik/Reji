@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/export_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/services/i_program_service.dart';
@@ -146,7 +146,7 @@ class ExportNotifier extends Notifier<ExportState> {
     ];
     final images = ExportRepo.freePath(
       folder,
-      '$base-${ExportStrings.shots}',
+      '$base-${L10n.current.exportShots}',
       '',
     );
     state = state.copyWith(
@@ -192,9 +192,9 @@ class ExportNotifier extends Notifier<ExportState> {
         },
       );
     } on ProgramException catch (error) {
-      throw ExportException(ExportStrings.failed(error.message));
+      throw ExportException(L10n.current.exportFailed(error.message));
     } on FileSystemException {
-      throw const ExportException(ExportStrings.noFolder);
+      throw ExportException(L10n.current.exportNoFolder);
     }
   }
 

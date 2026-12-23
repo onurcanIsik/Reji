@@ -1,0 +1,619 @@
+{
+  "@@locale": "en",
+  "languageName": "English",
+  "@languageName": {
+    "description": "The name of this language in itself, shown in the settings."
+  },
+  "projects": "Projects",
+  "apps": "My apps",
+  "settings": "Settings",
+  "newVideo": "New video",
+  "export": "Export",
+  "project": "Project",
+  "media": "Media",
+  "language": "Language",
+  "narration": "Voiceover",
+  "ready": "Ready",
+  "back": "Back",
+  "close": "Close",
+  "select": "Select",
+  "change": "Change",
+  "resume": "Continue",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "cannotUndo": "This cannot be undone.",
+  "send": "Send",
+  "claudeReady": "Claude Code is ready",
+  "claudeWorking": "Claude is working",
+  "claudeChecking": "Looking for Claude Code",
+  "storageFailed": "The saved data could not be read.",
+  "claudeMissing": "Claude Code is not installed",
+  "bridgeMissing": "reji-mcp was not found",
+  "portTaken": "The connection port is in use",
+  "noActivity": "No activity yet",
+  "copy": "Copy",
+  "copied": "Copied",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "seconds": "{value} s",
+  "@seconds": {
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "listEnd": "{items} and {last}",
+  "@listEnd": {
+    "description": "Joins the last item of a list: \"iOS, macOS and Android\".",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTitle": "Delete {name}?",
+  "@deleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityNow": "Active just now",
+  "activityMinutes": "Active {minutes} min ago",
+  "@activityMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "activityHours": "Active {hours} h ago",
+  "@activityHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "appsAddApp": "Add app",
+  "appsProjectFolder": "Project folder",
+  "appsBrand": "Brand",
+  "appsVideoFont": "Font",
+  "appsVideoFontNote": "Used for the headlines of the store screenshots",
+  "appsTurkishSlogan": "Turkish slogan",
+  "appsEnglishSlogan": "English slogan",
+  "appsSloganHint": "Claude suggests one",
+  "appsEmpty": "No apps yet. Use Add app to choose a project folder.",
+  "appsNoMedia": "No media yet.",
+  "appsMakeVideo": "Make a video of {app}",
+  "@appsMakeVideo": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "appsProjectCount": "{count, plural, =1{1 project} other{{count} projects}}",
+  "@appsProjectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appsDeleteNote": "{count, plural, =0{The app is removed from Reji. Its folder is not touched.} =1{The app and its project are removed from Reji. The folder is not touched.} other{The app and its {count} projects are removed from Reji. The folder is not touched.}}",
+  "@appsDeleteNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editUndo": "Undo",
+  "editAddMedia": "Add media",
+  "editSplit": "Split",
+  "editZoom": "Zoom",
+  "editToStart": "Go to start",
+  "editToEnd": "Go to end",
+  "editPlay": "Play",
+  "editPause": "Pause",
+  "editSafeArea": "Safe area",
+  "editDetails": "Properties",
+  "editShortenHook": "Shorten the hook",
+  "editShortenVideo": "Shorten the video",
+  "editLowerMusic": "Lower the music",
+  "editMessageHint": "What should I change?",
+  "editNothingSelected": "Select something on the timeline.",
+  "editClipLength": "Length",
+  "editFramed": "Phone frame",
+  "editMotion": "Motion",
+  "editAutomatic": "Automatic",
+  "editMediaStart": "Starts at",
+  "editAccentNote": "Put a word between *asterisks* to color it.",
+  "editTransitionSound": "Sound",
+  "editSpeakAgain": "Speak again",
+  "editSpeaking": "Speaking…",
+  "editAddText": "Text",
+  "editAddTransition": "Transition",
+  "editAddSpeech": "Voiceover",
+  "editNewText": "New text",
+  "editSpeechTitle": "Add voiceover",
+  "editSpeechNote": "It is added at the playhead",
+  "editSpeechHint": "What should it say?",
+  "editCloseGaps": "Close gaps",
+  "editStoreShots": "Store screenshots",
+  "editEmpty": "The timeline is still empty.",
+  "editNoConversation": "Tell Claude what you want and watch the edit happen here.",
+  "editAddingClip": "Adding a clip",
+  "editAddingText": "Adding a text",
+  "editAddingTransition": "Adding a transition",
+  "editAddingVoice": "Adding voiceover",
+  "editAddingMusic": "Adding music",
+  "editAddToVideo": "Add to video",
+  "editNotAdded": "Some files could not be opened.",
+  "editUseOwnVoice": "Use my own recording",
+  "editDraftVoiceNote": "This voice is a draft. Apple does not allow the voices of macOS in shared or commercial videos. Before you share, install the natural voice in Settings and speak it again, or add your own recording.",
+  "editVolume": "Volume",
+  "editMoving": "Moving",
+  "editTrimming": "Changing the length",
+  "editChanging": "Changing",
+  "editDeleting": "Deleting",
+  "editCutSpeech": "The last {seconds} seconds are cut off. Move the next voiceover later and drag the right edge of this clip.",
+  "@editCutSpeech": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "editAbout": "{message}\n(Selected: {clip}, {start} - {end})",
+  "@editAbout": {
+    "description": "Sent to Claude. Tells it which clip the message is about.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "clip": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "editShowTrack": "Turn on {track}",
+  "@editShowTrack": {
+    "placeholders": {
+      "track": {
+        "type": "String"
+      }
+    }
+  },
+  "editHideTrack": "Turn off {track}",
+  "@editHideTrack": {
+    "placeholders": {
+      "track": {
+        "type": "String"
+      }
+    }
+  },
+  "editSelected": "Selected:  {clip}",
+  "@editSelected": {
+    "placeholders": {
+      "clip": {
+        "type": "String"
+      }
+    }
+  },
+  "exportBackToEditor": "Back to editor",
+  "exportFileName": "File name",
+  "exportResolution": "Resolution",
+  "exportFrameRate": "Frame rate",
+  "exportQueued": "Waiting",
+  "exportDone": "Ready",
+  "exportStop": "Stop",
+  "exportShowInFinder": "Show in Finder",
+  "exportShots": "store",
+  "@exportShots": {
+    "description": "Part of a folder name: lowercase letters without spaces."
+  },
+  "exportNothing": "There is nothing to export. Prepare the video or the store screenshots first.",
+  "exportDraftVoice": "There is a draft voice. Apple does not allow the voices of macOS in shared or commercial videos. If you want to share it, add your own recording or turn off the Voiceover track.",
+  "exportNoFolder": "The output folder is not writable.",
+  "exportShotCount": "{count, plural, =1{1 store screenshot} other{{count} store screenshots}}",
+  "@exportShotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFailed": "The video could not be made: {details}",
+  "@exportFailed": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAll": "All",
+  "homeSearch": "Search",
+  "homeEmpty": "No videos yet. Start with New video.",
+  "homeDeleteNote": "The project is removed from Reji. The app folder is not touched.",
+  "homeNoMatch": "No matching projects.",
+  "modelReel": "Reel",
+  "modelStoreShots": "Store screenshots",
+  "modelReelAndShots": "Both",
+  "modelVoice": "With voice",
+  "modelTextOnly": "Text only",
+  "modelFlutterProject": "Flutter project",
+  "modelDraft": "Draft",
+  "modelRecording": "Recording",
+  "modelTrackVideo": "Video",
+  "modelTrackText": "Text",
+  "modelTrackTransition": "Transition",
+  "modelTrackMusic": "Music",
+  "modelRecordedByClaude": "By Claude",
+  "modelImage": "Image",
+  "modelAudio": "Audio",
+  "modelDraftVoice": "Draft voice",
+  "modelSpeech": "Voiceover",
+  "modelFade": "Fade",
+  "modelSlide": "Slide",
+  "modelPush": "Push up",
+  "modelZoomThrough": "Zoom through",
+  "modelFlip": "Flip",
+  "modelCircle": "Circle",
+  "modelSlowZoom": "Slow zoom",
+  "modelTilt": "3D turn",
+  "modelFloat": "Float",
+  "modelRiseIn": "Rise in",
+  "modelStill": "Still",
+  "modelWordByWord": "Word by word",
+  "modelPop": "Pop",
+  "modelTypewriter": "Typewriter",
+  "modelFlutterProjectOn": "Flutter project, {platforms}",
+  "@modelFlutterProjectOn": {
+    "placeholders": {
+      "platforms": {
+        "type": "String"
+      }
+    }
+  },
+  "modelFrameCount": "{count, plural, =1{1 image} other{{count} images}}",
+  "@modelFrameCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newVideoNote": "Claude does the script, recording, voice and editing.",
+  "newVideoStart": "Start",
+  "newVideoPickFolder": "Choose folder",
+  "newVideoOutput": "What to make",
+  "newVideoGuidance": "Guidance (optional)",
+  "newVideoGuidanceHint": "For example: highlight group chat, keep it under 15 seconds",
+  "newVideoNoFolder": "No folder chosen",
+  "newVideoPickFolderHint": "Choose the folder of the app to make a video of.",
+  "newVideoRecognized": "Recognized",
+  "newVideoUnreadableFolder": "The folder could not be read.",
+  "newVideoMissingFolder": "The app's folder was not found. Choose it again in My apps.",
+  "newVideoNotFlutter": "There is no Flutter project in this folder.",
+  "newVideoTitle": "{app} promo",
+  "@newVideoTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "newVideoTitleNumbered": "{app} promo {number}",
+  "@newVideoTitleNumbered": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "productionStop": "Stop",
+  "productionOpenInEditor": "Open in editor",
+  "productionStopped": "Stopped",
+  "productionMessageHint": "Write to Claude",
+  "productionYou": "you",
+  "@productionYou": {
+    "description": "Marks messages that the user wrote."
+  },
+  "productionInspect": "Study the project",
+  "productionScript": "Write the script",
+  "productionRecord": "Record",
+  "productionVoice": "Voiceover",
+  "productionEdit": "Edit",
+  "productionReview": "Check",
+  "productionWaiting": "Waiting",
+  "productionWorking": "Claude is working",
+  "productionYourTurn": "Claude is waiting for you",
+  "productionNotInstalled": "Claude Code or reji-mcp was not found. See Troubleshooting in the README.",
+  "productionNotLoggedIn": "Claude Code is not signed in. Run claude once in a terminal and sign in.",
+  "productionNoBridge": "Claude could not connect to Reji. Reopen Reji and send your message again.",
+  "productionContinuePrompt": "Continue where you left off. First look at my latest messages with get_project.",
+  "@productionContinuePrompt": {
+    "description": "Sent to Claude."
+  },
+  "productionThinking": "Thinking about the next step",
+  "productionTimeline": "Editing the timeline",
+  "productionVoicing": "Making the voiceover",
+  "productionMusic": "Composing music",
+  "productionChecking": "Watching and checking the video",
+  "productionShot": "Store screenshot: {name}",
+  "@productionShot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productionBuilding": "Building the app",
+  "productionBuilt": "Built the app",
+  "productionReading": "Reading {file}",
+  "@productionReading": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "productionHasRead": "Read {file}",
+  "@productionHasRead": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "productionSearching": "Searching the code: {text}",
+  "@productionSearching": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "productionSearched": "Searched the code: {text}",
+  "@productionSearched": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "productionWriting": "Writing {file}",
+  "@productionWriting": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "productionWrote": "Wrote {file}",
+  "@productionWrote": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "productionRecording": "Recording {scene}",
+  "@productionRecording": {
+    "placeholders": {
+      "scene": {
+        "type": "String"
+      }
+    }
+  },
+  "productionRecorded": "Recorded {scene}",
+  "@productionRecorded": {
+    "placeholders": {
+      "scene": {
+        "type": "String"
+      }
+    }
+  },
+  "productionStartPrompt": "Make the video \"{title}\" in Reji (project_id: {id}). If it was started before, continue where it stopped.",
+  "@productionStartPrompt": {
+    "description": "Sent to Claude.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "productionClaudeStopped": "Claude stopped unexpectedly.",
+  "productionClaudeStoppedWith": "Claude stopped: {details}",
+  "@productionClaudeStoppedWith": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConnection": "Claude connection",
+  "settingsPrivacy": "The code and frames it reads go to Claude. Videos stay on your Mac.",
+  "settingsTerminalNote": "To use it from a terminal too",
+  "settingsPermissions": "Claude's permissions",
+  "settingsReadCode": "Read the project code",
+  "settingsReadCodeNote": "Reads a copy and never touches your own code",
+  "settingsUseSimulator": "Open and use the app in the simulator",
+  "settingsUseSimulatorNote": "When off, you add the recordings",
+  "settingsSkipScriptReview": "Record without showing me the script",
+  "settingsSkipScriptReviewNote": "When off, you approve the script first",
+  "settingsTools": "Tools",
+  "settingsChecking": "Checking",
+  "settingsNotInstalled": "Not installed",
+  "settingsSimulator": "iOS simulator",
+  "settingsSimulatorPurpose": "Recordings and screenshots",
+  "settingsFlutterPurpose": "Building and using the copy of the app",
+  "settingsFfmpegPurpose": "Joining and rendering",
+  "settingsVoiceover": "Voiceover",
+  "settingsNaturalVoiceNote": "Close to a human voice. Runs on your Mac and may be published",
+  "settingsMacVoiceNote": "For drafts only. Apple does not allow these voices in shared videos",
+  "settingsVoiceOffNote": "Videos have only text and music",
+  "settingsNaturalVoice": "Natural voice",
+  "settingsMacVoice": "Mac voice (draft)",
+  "settingsCharacter": "Speaker",
+  "settingsCharacterNote": "The same person speaks in every video",
+  "settingsDefne": "Defne, warm",
+  "settingsMert": "Mert, confident",
+  "settingsDerya": "Derya, energetic",
+  "settingsKaan": "Kaan, calm",
+  "settingsListen": "Listen",
+  "settingsPreparing": "Preparing",
+  "settingsVoiceModel": "Voice model",
+  "settingsVoiceModelNote": "VoxCPM2, Apache 2.0. Downloaded once, then works offline",
+  "settingsNeedsUv": "First run \"brew install uv\" in a terminal",
+  "settingsNeedsAppleSilicon": "Needs a Mac with Apple silicon",
+  "settingsDownload": "Download (3.2 GB)",
+  "settingsVoiceOff": "Off",
+  "settingsOutputFolder": "Output folder",
+  "settingsGeneral": "General",
+  "settingsInterfaceLanguage": "Interface language",
+  "settingsLicense": "Open source, MIT license",
+  "settingsOpenGithub": "Open on GitHub",
+  "settingsVoiceIsOff": "The voiceover is off. You can turn it on in Settings.",
+  "settingsVoiceUnreadable": "The sound file could not be read.",
+  "settingsDownloading": "Downloading, {percent}%",
+  "@settingsDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVoiceFailed": "The voice could not be made: {details}",
+  "@settingsVoiceFailed": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSystemLanguage": "System language",
+  "shotsTitle": "Store screenshots",
+  "shotsText": "Text",
+  "shotsPhone": "Phone",
+  "shotsImage": "Image",
+  "shotsLayoutTop": "Text above",
+  "shotsLayoutBottom": "Text below",
+  "shotsLayoutTilted": "3D phone",
+  "shotsLayoutClose": "Close-up",
+  "shotsLayoutDuo": "Two phones",
+  "shotsNewTitle": "Write your headline",
+  "shotsNewText": "Write your text here",
+  "shotsAdd": "Add screenshot",
+  "shotsDuplicate": "Duplicate",
+  "shotsMoveUp": "Bring forward",
+  "shotsMoveDown": "Send backward",
+  "shotsMoveLeft": "Move up",
+  "shotsMoveRight": "Move down",
+  "shotsCopyLanguage": "Copy to the other language",
+  "shotsExportOne": "Export this",
+  "shotsExportAll": "Export all",
+  "shotsExporting": "Exporting",
+  "shotsEmpty": "No screenshots yet. Add one yourself or write \"prepare the store screenshots\" to Claude.",
+  "shotsLayers": "Layers",
+  "shotsBackground": "Background",
+  "shotsPalettes": "Palette",
+  "shotsLayout": "Layout",
+  "shotsApplyLayout": "Your texts stay, the arrangement changes",
+  "shotsColor": "Color",
+  "shotsColor2": "Second color",
+  "shotsAngle": "Direction",
+  "shotsGlow": "Soft glow",
+  "shotsApplyToAll": "Apply to all screenshots",
+  "shotsFont": "Font",
+  "shotsFontSize": "Size",
+  "shotsWeight": "Weight",
+  "shotsAlign": "Alignment",
+  "shotsLeft": "Left",
+  "shotsCenter": "Center",
+  "shotsRight": "Right",
+  "shotsOwnImage": "Your own image",
+  "shotsBoxWidth": "Box width",
+  "shotsLineHeight": "Line height",
+  "shotsOpacity": "Opacity",
+  "shotsTurn": "Rotate",
+  "shotsTilt": "3D tilt",
+  "shotsFrame": "Phone frame",
+  "shotsFrameColor": "Frame color",
+  "shotsSource": "Screen",
+  "shotsMoment": "Video moment",
+  "shotsPickImage": "Choose from computer",
+  "shotsCorners": "Corner radius",
+  "shotsAddFont": "Add font",
+  "shotsBadFont": "This font could not be opened.",
+  "shotsBadImage": "This image could not be opened.",
+  "shotsNone": "Choose",
+  "shotsRegular": "Regular",
+  "shotsMedium": "Medium",
+  "shotsSemiBold": "Semibold",
+  "shotsBold": "Bold",
+  "shotsExtraBold": "Extra bold",
+  "shotsNothingSelected": "Click a text, phone or image to edit it.",
+  "shotsClaudeHint": "Write to Claude: shorten the headline, change the colors…",
+  "shotsAbout": "{message}\n(Open store screenshot: {id})",
+  "@shotsAbout": {
+    "description": "Sent to Claude. Tells it which image is open.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "shotsExported": "{count, plural, =1{1 screenshot exported} other{{count} screenshots exported}}",
+  "@shotsExported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shotsFailed": "The screenshot could not be exported: {details}",
+  "@shotsFailed": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  }
+}

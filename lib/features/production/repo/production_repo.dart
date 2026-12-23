@@ -2,7 +2,6 @@ import 'package:dartz/dartz.dart';
 import 'package:reji_core/reji_core.dart';
 import 'package:sqflite/sqflite.dart';
 
-import '../../../core/constants/production_strings.dart';
 import '../../../core/failure.dart';
 import '../../../core/models/production_step.dart';
 import '../../../core/models/project.dart';
@@ -63,7 +62,7 @@ class ProductionRepo {
                   ),
                 ),
                 row['message']! as String,
-                row['source'] as String? ?? ProductionStrings.you,
+                row['source'] as String?,
               ),
           ],
         );

@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../../../core/constants/shot_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/shot.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/scene/shot_painter.dart';
@@ -117,7 +117,7 @@ class ShotService implements IShotService {
         .copy(p.join(folder, '$stamp-${p.basename(file.path)}'));
     if (await _decode(copy.path) == null) {
       await copy.delete();
-      throw const ProgramException(ShotStrings.badImage);
+      throw ProgramException(L10n.current.shotsBadImage);
     }
     return copy.path;
   }
@@ -160,7 +160,7 @@ class ShotService implements IShotService {
     final family = await _loadFont(copy);
     if (family == null) {
       await copy.delete();
-      throw const ProgramException(ShotStrings.badFont);
+      throw ProgramException(L10n.current.shotsBadFont);
     }
     _loadedFonts = Future.value(({...known, family}.toList())..sort());
     return family;

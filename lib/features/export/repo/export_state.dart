@@ -1,12 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../core/constants/export_strings.dart';
 import '../../../core/models/video_brief.dart';
 
 enum ExportResolution {
-  hd(ExportStrings.hd, 720),
-  fullHd(ExportStrings.fullHd, 1080),
-  uhd(ExportStrings.uhd, 2160);
+  hd('720 × 1280', 720),
+  fullHd('1080 × 1920', 1080),
+  uhd('2160 × 3840', 2160);
 
   const ExportResolution(this.label, this.width);
 

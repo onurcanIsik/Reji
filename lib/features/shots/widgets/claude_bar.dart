@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/production_strings.dart';
-import '../../../core/constants/shot_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/widgets/status_dot.dart';
 import '../../claude/repo/claude_provider.dart';
@@ -19,6 +17,7 @@ class ClaudeBar extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final controller = useTextEditingController();
     final c = context.reji;
 
@@ -44,7 +43,7 @@ class ClaudeBar extends HookWidget {
             final shot = ref.read(shotsProvider(projectId)).shot;
             notifier.send(
               projectId,
-              shot == null ? text : ShotStrings.about(text, shot.id),
+              shot == null ? text : l10n.shotsAbout(text, shot.id),
             );
             controller.clear();
           }
@@ -67,8 +66,8 @@ class ClaudeBar extends HookWidget {
                       constraints: const BoxConstraints(maxWidth: 200),
                       child: Text(
                         work == null
-                            ? ProductionStrings.working
-                            : LiveWork.describe(work),
+                            ? l10n.productionWorking
+                            : LiveWork.describe(work, l10n),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: RejiText.caption,
@@ -80,19 +79,16 @@ class ClaudeBar extends HookWidget {
                       controller: controller,
                       style: RejiText.body,
                       onSubmitted: (_) => send(),
-                      decoration: const InputDecoration(
-                        hintText: ShotStrings.claudeHint,
+                      decoration: InputDecoration(
+                        hintText: l10n.shotsClaudeHint,
                       ),
                     ),
                   ),
-                  FilledButton(
-                    onPressed: send,
-                    child: const Text(AppStrings.send),
-                  ),
+                  FilledButton(onPressed: send, child: Text(l10n.send)),
                   if (isRunning)
                     OutlinedButton(
                       onPressed: () => notifier.stop(projectId),
-                      child: const Text(ProductionStrings.stop),
+                      child: Text(l10n.productionStop),
                     ),
                 ],
               ),

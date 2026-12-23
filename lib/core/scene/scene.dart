@@ -210,12 +210,12 @@ class _Pose {
       _Pose(
         scale: 1 + 0.9 * passing,
         opacity: 1 - passing,
-        blur: Offset(8, 8) * passing,
+        blur: const Offset(8, 8) * passing,
       ),
       _Pose(
         scale: 0.62 + 0.38 * arriving,
         opacity: arriving,
-        blur: Offset(8, 8) * (1 - arriving),
+        blur: const Offset(8, 8) * (1 - arriving),
         backdrop: p,
       ),
     ),

@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/edit_strings.dart';
-import '../../../core/constants/shot_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -18,9 +17,6 @@ import '../../../core/widgets/reji_select.dart';
 import '../../../core/widgets/reji_switch.dart';
 import '../repo/edit_provider.dart';
 
-String _percent(double value) => '%${(value * 100).round()}';
-String _seconds(double value) => '${value.toStringAsFixed(1)} sn';
-
 /// Changes the selected clip.
 class ClipDetails extends ConsumerWidget {
   const ClipDetails(this.projectId, {super.key});
@@ -31,6 +27,7 @@ class ClipDetails extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = editProvider(projectId);
     final clip = ref.watch(provider.select((s) => s.selected));
     final media = ref.watch(provider.select((s) => s.mediaOf(s.selected)));
@@ -41,7 +38,7 @@ class ClipDetails extends ConsumerWidget {
     final notifier = ref.read(provider.notifier);
     final muted = RejiText.body.copyWith(color: context.reji.textMuted);
     if (clip == null) {
-      return Center(child: Text(EditStrings.nothingSelected, style: muted));
+      return Center(child: Text(l10n.editNothingSelected, style: muted));
     }
 
     void change(TimelineClip changed) {
@@ -54,7 +51,7 @@ class ClipDetails extends ConsumerWidget {
       value: clip.volume,
       min: 0,
       max: 1,
-      format: _percent,
+      format: (value) => l10n.percent((value * 100).round()),
       onStart: notifier.remember,
       onChanged: (value) => notifier.change(clip.copyWith(volume: value)),
     );
@@ -66,14 +63,14 @@ class ClipDetails extends ConsumerWidget {
       padding: const EdgeInsets.all(14),
       children: [
         Text(
-          clip.title,
+          clip.title(l10n),
           style: RejiText.section,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: RejiSpace.xs),
         Text(
-          '${clip.track.label}, ${timecode(clip.start)} - '
+          '${clip.track.label(l10n)}, ${timecode(clip.start)} - '
           '${timecode(clip.end)}',
           style: RejiText.caption.copyWith(color: context.reji.textMuted),
         ),
@@ -81,9 +78,9 @@ class ClipDetails extends ConsumerWidget {
         ...switch (clip.track) {
           TimelineTrack.video => [
             FormRow(
-              label: EditStrings.framed,
+              label: l10n.editFramed,
               child: RejiSwitch(
-                label: EditStrings.framed,
+                label: l10n.editFramed,
                 value: clip.background != null,
                 onChanged: (value) => change(
                   clip.copyWith(
@@ -94,10 +91,10 @@ class ClipDetails extends ConsumerWidget {
             ),
             if (clip.background case final background?)
               FormRow(
-                label: ShotStrings.background,
+                label: l10n.shotsBackground,
                 child: ColorButton(
                   key: ValueKey(clip.id),
-                  label: ShotStrings.background,
+                  label: l10n.shotsBackground,
                   color: background,
                   onStart: notifier.remember,
                   onChanged: (color) =>
@@ -105,11 +102,11 @@ class ClipDetails extends ConsumerWidget {
                 ),
               ),
             FormRow(
-              label: EditStrings.motion,
+              label: l10n.editMotion,
               child: RejiSelect(
                 options: {
-                  _usual: EditStrings.automatic,
-                  for (final e in PictureEffect.values) e.name: e.label,
+                  _usual: l10n.editAutomatic,
+                  for (final e in PictureEffect.values) e.name: e.label(l10n),
                 },
                 selected: clip.effect ?? _usual,
                 onSelected: (effect) => change(clip.copyWith(effect: effect)),
@@ -117,11 +114,11 @@ class ClipDetails extends ConsumerWidget {
             ),
             if (canSkip > 0.05)
               LabeledSlider(
-                label: EditStrings.mediaStart,
+                label: l10n.editMediaStart,
                 value: clip.mediaStart,
                 min: 0,
                 max: canSkip,
-                format: _seconds,
+                format: l10n.seconds,
                 onStart: notifier.remember,
                 onChanged: (value) =>
                     notifier.change(clip.copyWith(mediaStart: value)),
@@ -138,13 +135,13 @@ class ClipDetails extends ConsumerWidget {
                 notifier.change(clip.copyWith(label: text));
               },
             ),
-            Text(EditStrings.accentNote, style: muted),
+            Text(l10n.editAccentNote, style: muted),
             FormRow(
-              label: EditStrings.motion,
+              label: l10n.editMotion,
               child: RejiSelect(
                 options: {
-                  _usual: EditStrings.automatic,
-                  for (final e in TextEffect.values) e.name: e.label,
+                  _usual: l10n.editAutomatic,
+                  for (final e in TextEffect.values) e.name: e.label(l10n),
                 },
                 selected: clip.effect ?? _usual,
                 onSelected: (effect) => change(clip.copyWith(effect: effect)),
@@ -152,7 +149,7 @@ class ClipDetails extends ConsumerWidget {
             ),
             if (isBilingual)
               FormRow(
-                label: AppStrings.language,
+                label: l10n.language,
                 child: RejiSelect(
                   options: {for (final l in VideoLanguage.values) l: l.label},
                   selected: clip.language ?? VideoLanguage.both,
@@ -167,22 +164,22 @@ class ClipDetails extends ConsumerWidget {
           ],
           TimelineTrack.transition => [
             FormRow(
-              label: clip.track.label,
+              label: clip.track.label(l10n),
               child: RejiSelect(
                 options: {
                   for (final kind in TransitionKind.values)
-                    kind.name: kind.label,
+                    kind.name: kind.label(l10n),
                 },
                 selected: clip.label,
                 onSelected: (kind) => change(clip.copyWith(label: kind)),
               ),
             ),
             LabeledSlider(
-              label: EditStrings.clipLength,
+              label: l10n.editClipLength,
               value: clip.length,
               min: 0.3,
               max: 1.5,
-              format: _seconds,
+              format: l10n.seconds,
               onStart: notifier.remember,
               onChanged: (value) {
                 final cut = (clip.start + clip.end) / 2;
@@ -191,7 +188,7 @@ class ClipDetails extends ConsumerWidget {
                 );
               },
             ),
-            volume(EditStrings.transitionSound),
+            volume(l10n.editTransitionSound),
           ],
           TimelineTrack.narration => [
             _Speech(
@@ -200,31 +197,28 @@ class ClipDetails extends ConsumerWidget {
               isRunning: isSpeechRunning,
               onSpeak: notifier.speak,
             ),
-            volume(EditStrings.volume),
+            volume(l10n.editVolume),
             if (canSkip - clip.mediaStart > 0.1)
               Text(
-                EditStrings.cutSpeech(canSkip - clip.mediaStart),
+                l10n.editCutSpeech(canSkip - clip.mediaStart),
                 style: muted.copyWith(color: context.reji.working),
               ),
             if (media?.kind == MediaKind.voice)
               Text(
-                EditStrings.draftVoiceNote,
+                l10n.editDraftVoiceNote,
                 style: muted.copyWith(color: context.reji.working),
               ),
             OutlinedButton(
               onPressed: () async {
                 final isUsed = await notifier.useOwnVoice();
                 if (!isUsed && context.mounted) {
-                  showFailure(
-                    context,
-                    const ProjectFailure(EditStrings.notAdded),
-                  );
+                  showFailure(context, ProjectFailure(l10n.editNotAdded));
                 }
               },
-              child: const Text(EditStrings.useOwnVoice),
+              child: Text(l10n.editUseOwnVoice),
             ),
           ],
-          TimelineTrack.music => [volume(EditStrings.volume)],
+          TimelineTrack.music => [volume(l10n.editVolume)],
         }.expand((row) => [row, const SizedBox(height: RejiSpace.md)]),
       ],
     );
@@ -290,6 +284,7 @@ class _Speech extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final controller = useTextEditingController(text: text);
 
     return Column(
@@ -306,9 +301,7 @@ class _Speech extends HookWidget {
         ),
         FilledButton(
           onPressed: isRunning ? null : () => onSpeak(controller.text),
-          child: Text(
-            isRunning ? EditStrings.speaking : EditStrings.speakAgain,
-          ),
+          child: Text(isRunning ? l10n.editSpeaking : l10n.editSpeakAgain),
         ),
       ],
     );

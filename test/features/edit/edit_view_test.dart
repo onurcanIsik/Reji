@@ -13,6 +13,7 @@ import 'package:reji_core/reji_core.dart';
 import '../../helpers/fake_claude.dart';
 import '../../helpers/fake_recorder.dart';
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 void main() {
@@ -27,6 +28,7 @@ void main() {
     storage = await sampleStorage();
     if (!isEmpty) await addSampleEdit(storage);
     claude = FakeClaude();
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -35,10 +37,7 @@ void main() {
           claude.asOverride,
           FakeRecorder().asOverride,
         ],
-        child: MaterialApp(
-          theme: buildRejiTheme(),
-          home: const EditView(project: sampleProject),
-        ),
+        child: testApp(const EditView(project: sampleProject)),
       ),
     );
     await tester.pumpAndSettle();

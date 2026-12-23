@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reji/core/app/reji_app.dart';
+import 'package:reji/core/l10n/l10n.dart';
+import 'package:reji/core/l10n/labels.dart';
 import 'package:reji/core/theme/reji_theme.dart';
 import 'package:reji/features/edit/view/edit_view.dart';
 import 'package:reji/features/new_video/repo/new_video_provider.dart';
@@ -13,6 +15,7 @@ import 'package:reji/features/production/view/production_view.dart';
 import '../../helpers/fake_claude.dart';
 import '../../helpers/fake_recorder.dart';
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 class _FixedFolderRepo extends NewVideoRepo {
@@ -42,6 +45,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = RejiSize.minWindow;
     addTearDown(tester.view.reset);
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -68,7 +72,7 @@ void main() {
     final result = await const NewVideoRepo().inspect(folder.path);
     final app = result.getOrElse(() => fail('not recognized'));
     expect(app.name, 'My App');
-    expect(app.summary, 'Flutter projesi, iOS ve Android');
+    expect(app.summary(L10n.current), 'Flutter projesi, iOS ve Android');
   });
 
   test('rejects a plain Dart package', () async {

@@ -62,7 +62,7 @@ const sampleProject = Project(
   id: 1,
   title: 'Damla lansman',
   app: 'Damla',
-  format: 'Reel, TR + EN',
+  language: VideoLanguage.both,
   status: ProjectStatus.draft,
 );
 

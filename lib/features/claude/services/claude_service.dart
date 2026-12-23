@@ -5,8 +5,8 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:reji_core/reji_core.dart';
 
-import '../../../core/utils/bridge_path.dart';
 import '../../../core/services/i_program_service.dart';
+import '../../../core/utils/bridge_path.dart';
 import 'i_claude_service.dart';
 
 /// Runs the Claude Code that the user installed, without a terminal.

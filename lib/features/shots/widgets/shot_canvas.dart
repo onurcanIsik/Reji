@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../core/constants/shot_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/shot.dart';
 import '../../../core/scene/shot_painter.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -48,6 +48,7 @@ class ShotCanvas extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final focus = useFocusNode();
     final drag = useRef<_Drag?>(null);
     final origin = useRef<({ShotLayer layer, Offset at})?>(null);
@@ -177,7 +178,7 @@ class ShotCanvas extends HookWidget {
               focusNode: focus,
               autofocus: true,
               child: Semantics(
-                label: ShotStrings.title,
+                label: l10n.shotsTitle,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   dragStartBehavior: DragStartBehavior.down,

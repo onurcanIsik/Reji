@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/shot_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/shot.dart';
 import '../../../core/models/shot_layouts.dart';
 import '../../../core/models/timeline.dart';
@@ -16,7 +16,6 @@ import '../../../core/widgets/reji_select.dart';
 import '../../../core/widgets/reji_switch.dart';
 import '../repo/shots_provider.dart';
 
-String _percent(double value) => '%${(value * 100).round()}';
 String _degrees(double value) => '${value.round()}°';
 
 class ShotProperties extends ConsumerWidget {
@@ -27,6 +26,7 @@ class ShotProperties extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final provider = shotsProvider(projectId);
     final notifier = ref.read(provider.notifier);
     final state = ref.watch(provider);
@@ -37,15 +37,15 @@ class ShotProperties extends ConsumerWidget {
       padding: const EdgeInsets.all(14),
       children: [
         _Section(
-          title: ShotStrings.layers,
+          title: l10n.shotsLayers,
           children: [
             Row(
               spacing: RejiSpace.sm,
               children: [
                 for (final (label, icon, onPressed) in [
-                  (ShotStrings.text, Icons.text_fields, notifier.addText),
-                  (ShotStrings.phone, Icons.smartphone, notifier.addPhone),
-                  (ShotStrings.image, Icons.image_outlined, notifier.addImage),
+                  (l10n.shotsText, Icons.text_fields, notifier.addText),
+                  (l10n.shotsPhone, Icons.smartphone, notifier.addPhone),
+                  (l10n.shotsImage, Icons.image_outlined, notifier.addImage),
                 ])
                   Expanded(
                     child: OutlinedButton(
@@ -87,7 +87,7 @@ class ShotProperties extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: RejiSpace.xl),
             child: Text(
-              ShotStrings.nothingSelected,
+              l10n.shotsNothingSelected,
               style: RejiText.caption.copyWith(color: context.reji.textMuted),
             ),
           ),
@@ -96,29 +96,28 @@ class ShotProperties extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(switch (layer.kind) {
-                  LayerKind.text => ShotStrings.text,
-                  LayerKind.phone => ShotStrings.phone,
-                  LayerKind.image => ShotStrings.image,
-                }, style: RejiText.section),
+                child: Text(
+                  layer.kind.label(context.l10n),
+                  style: RejiText.section,
+                ),
               ),
               IconButton(
-                tooltip: ShotStrings.moveUp,
+                tooltip: l10n.shotsMoveUp,
                 onPressed: () => notifier.raiseLayer(1),
                 icon: const Icon(Icons.flip_to_front),
               ),
               IconButton(
-                tooltip: ShotStrings.moveDown,
+                tooltip: l10n.shotsMoveDown,
                 onPressed: () => notifier.raiseLayer(-1),
                 icon: const Icon(Icons.flip_to_back),
               ),
               IconButton(
-                tooltip: ShotStrings.duplicate,
+                tooltip: l10n.shotsDuplicate,
                 onPressed: notifier.duplicateLayer,
                 icon: const Icon(Icons.copy_outlined),
               ),
               IconButton(
-                tooltip: AppStrings.delete,
+                tooltip: l10n.delete,
                 onPressed: notifier.deleteLayer,
                 icon: const Icon(Icons.delete_outline),
               ),
@@ -207,7 +206,7 @@ class _LayerRow extends StatelessWidget {
               }, size: 14),
               Expanded(
                 child: Text(
-                  layer.title,
+                  layer.title(context.l10n),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: RejiText.caption,
@@ -229,13 +228,14 @@ class _Background extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final background = shot.background;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Section(
-          title: ShotStrings.layout,
+          title: l10n.shotsLayout,
           children: [
             Wrap(
               spacing: RejiSpace.sm,
@@ -244,18 +244,18 @@ class _Background extends StatelessWidget {
                 for (final layout in ShotLayout.values)
                   OutlinedButton(
                     onPressed: () => notifier.applyLayout(layout),
-                    child: Text(layout.label),
+                    child: Text(layout.label(context.l10n)),
                   ),
               ],
             ),
             Text(
-              ShotStrings.applyLayout,
+              l10n.shotsApplyLayout,
               style: RejiText.caption.copyWith(color: context.reji.textMuted),
             ),
           ],
         ),
         _Section(
-          title: ShotStrings.background,
+          title: l10n.shotsBackground,
           children: [
             Wrap(
               spacing: RejiSpace.sm,
@@ -264,7 +264,7 @@ class _Background extends StatelessWidget {
                 for (final (i, palette) in shotPalettes.indexed)
                   Semantics(
                     button: true,
-                    label: '${ShotStrings.palettes} ${i + 1}',
+                    label: '${l10n.shotsPalettes} ${i + 1}',
                     child: InkWell(
                       onTap: () => notifier.applyPalette(palette),
                       borderRadius: BorderRadius.circular(RejiRadius.control),
@@ -302,9 +302,9 @@ class _Background extends StatelessWidget {
               ],
             ),
             FormRow(
-              label: ShotStrings.color,
+              label: l10n.shotsColor,
               child: ColorButton(
-                label: ShotStrings.color,
+                label: l10n.shotsColor,
                 color: background.color,
                 onStart: notifier.remember,
                 onChanged: (value) => notifier.changeBackground(
@@ -313,9 +313,9 @@ class _Background extends StatelessWidget {
               ),
             ),
             FormRow(
-              label: ShotStrings.color2,
+              label: l10n.shotsColor2,
               child: ColorButton(
-                label: ShotStrings.color2,
+                label: l10n.shotsColor2,
                 color: background.color2,
                 onStart: notifier.remember,
                 onChanged: (value) => notifier.changeBackground(
@@ -324,7 +324,7 @@ class _Background extends StatelessWidget {
               ),
             ),
             LabeledSlider(
-              label: ShotStrings.angle,
+              label: l10n.shotsAngle,
               value: background.angle,
               min: 0,
               max: 360,
@@ -334,9 +334,9 @@ class _Background extends StatelessWidget {
                   notifier.changeBackground(background.copyWith(angle: value)),
             ),
             FormRow(
-              label: ShotStrings.glow,
+              label: l10n.shotsGlow,
               child: RejiSwitch(
-                label: ShotStrings.glow,
+                label: l10n.shotsGlow,
                 value: background.hasGlow,
                 onChanged: (value) {
                   notifier.remember();
@@ -348,7 +348,7 @@ class _Background extends StatelessWidget {
             ),
             OutlinedButton(
               onPressed: notifier.applyLookToAll,
-              child: const Text(ShotStrings.applyToAll),
+              child: Text(l10n.shotsApplyToAll),
             ),
           ],
         ),
@@ -373,6 +373,7 @@ class _TextProperties extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final controller = useTextEditingController(text: layer.text);
     useEffect(() {
       // Undo changes the text from outside.
@@ -403,7 +404,7 @@ class _TextProperties extends HookWidget {
         onChanged: (text) => notifier.changeLayer(layer.copyWith(text: text)),
       ),
       FormRow(
-        label: ShotStrings.font,
+        label: l10n.shotsFont,
         child: RejiSelect(
           options: {
             for (final font in ShotFont.values) font.family: font.family,
@@ -421,27 +422,27 @@ class _TextProperties extends HookWidget {
         child: OutlinedButton.icon(
           onPressed: notifier.addFont,
           icon: const Icon(Icons.add),
-          label: const Text(ShotStrings.addFont),
+          label: Text(l10n.shotsAddFont),
         ),
       ),
       FormRow(
-        label: ShotStrings.weight,
+        label: l10n.shotsWeight,
         child: RejiSelect(
-          options: const {
-            400: ShotStrings.regular,
-            500: ShotStrings.medium,
-            600: ShotStrings.semiBold,
-            700: ShotStrings.bold,
-            800: ShotStrings.extraBold,
+          options: {
+            400: l10n.shotsRegular,
+            500: l10n.shotsMedium,
+            600: l10n.shotsSemiBold,
+            700: l10n.shotsBold,
+            800: l10n.shotsExtraBold,
           },
           selected: layer.weight.clamp(400, 800) ~/ 100 * 100,
           onSelected: (weight) => change(layer.copyWith(weight: weight)),
         ),
       ),
       FormRow(
-        label: ShotStrings.color,
+        label: l10n.shotsColor,
         child: ColorButton(
-          label: ShotStrings.color,
+          label: l10n.shotsColor,
           color: layer.color,
           onStart: notifier.remember,
           onChanged: (color) =>
@@ -449,19 +450,19 @@ class _TextProperties extends HookWidget {
         ),
       ),
       FormRow(
-        label: ShotStrings.align,
+        label: l10n.shotsAlign,
         child: RejiSegments(
-          options: const {
-            ShotAlign.left: ShotStrings.left,
-            ShotAlign.center: ShotStrings.center,
-            ShotAlign.right: ShotStrings.right,
+          options: {
+            ShotAlign.left: l10n.shotsLeft,
+            ShotAlign.center: l10n.shotsCenter,
+            ShotAlign.right: l10n.shotsRight,
           },
           selected: layer.align,
           onSelected: (align) => change(layer.copyWith(align: align)),
         ),
       ),
       LabeledSlider(
-        label: ShotStrings.fontSize,
+        label: l10n.shotsFontSize,
         value: layer.size * 1000,
         min: 8,
         max: 140,
@@ -471,21 +472,21 @@ class _TextProperties extends HookWidget {
             notifier.changeLayer(layer.copyWith(size: value / 1000)),
       ),
       LabeledSlider(
-        label: ShotStrings.boxWidth,
+        label: l10n.shotsBoxWidth,
         value: layer.width,
         min: 0.1,
         max: 1.2,
-        format: _percent,
+        format: (value) => context.l10n.percent((value * 100).round()),
         onStart: notifier.remember,
         onChanged: (value) =>
             notifier.changeLayer(layer.copyWith(width: value)),
       ),
       LabeledSlider(
-        label: ShotStrings.lineHeight,
+        label: l10n.shotsLineHeight,
         value: layer.lineHeight,
         min: 0.8,
         max: 2,
-        format: _percent,
+        format: (value) => context.l10n.percent((value * 100).round()),
         onStart: notifier.remember,
         onChanged: (value) =>
             notifier.changeLayer(layer.copyWith(lineHeight: value)),
@@ -510,18 +511,17 @@ class _PhoneProperties extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final item = media.where((item) => item.name == layer.media).firstOrNull;
     final length = (item?.length?.inMilliseconds ?? 0) / 1000;
 
     return _Rows([
       FormRow(
-        label: ShotStrings.source,
+        label: l10n.shotsSource,
         child: RejiSelect(
           options: {
             if (item == null || layer.path != null)
-              _none: layer.path == null
-                  ? ShotStrings.none
-                  : ShotStrings.ownImage,
+              _none: layer.path == null ? l10n.shotsNone : l10n.shotsOwnImage,
             for (final item in media) item.name: item.name,
           },
           selected: item == null || layer.path != null ? _none : item.name,
@@ -536,11 +536,11 @@ class _PhoneProperties extends StatelessWidget {
       ),
       if (layer.path == null && length > 0.2)
         LabeledSlider(
-          label: ShotStrings.moment,
+          label: l10n.shotsMoment,
           value: layer.second,
           min: 0,
           max: length - 0.1,
-          format: (value) => '${value.toStringAsFixed(1)} sn',
+          format: context.l10n.seconds,
           onStart: notifier.remember,
           onChanged: (value) =>
               notifier.changeLayer(layer.copyWith(second: value)),
@@ -549,13 +549,13 @@ class _PhoneProperties extends StatelessWidget {
         label: '',
         child: OutlinedButton(
           onPressed: notifier.replacePicture,
-          child: const Text(ShotStrings.pickImage),
+          child: Text(l10n.shotsPickImage),
         ),
       ),
       FormRow(
-        label: ShotStrings.frame,
+        label: l10n.shotsFrame,
         child: RejiSwitch(
-          label: ShotStrings.frame,
+          label: l10n.shotsFrame,
           value: layer.hasFrame,
           onChanged: (value) {
             notifier.remember();
@@ -565,9 +565,9 @@ class _PhoneProperties extends StatelessWidget {
       ),
       if (layer.hasFrame)
         FormRow(
-          label: ShotStrings.frameColor,
+          label: l10n.shotsFrameColor,
           child: ColorButton(
-            label: ShotStrings.frameColor,
+            label: l10n.shotsFrameColor,
             color: layer.color,
             onStart: notifier.remember,
             onChanged: (color) =>
@@ -590,15 +590,15 @@ class _ImageProperties extends StatelessWidget {
   Widget build(BuildContext context) => _Rows([
     OutlinedButton(
       onPressed: notifier.replacePicture,
-      child: const Text(ShotStrings.pickImage),
+      child: Text(context.l10n.shotsPickImage),
     ),
     _Size(layer: layer, max: 1.4, notifier: notifier),
     LabeledSlider(
-      label: ShotStrings.corners,
+      label: context.l10n.shotsCorners,
       value: layer.radius,
       min: 0,
       max: 1,
-      format: _percent,
+      format: (value) => context.l10n.percent((value * 100).round()),
       onStart: notifier.remember,
       onChanged: (value) => notifier.changeLayer(layer.copyWith(radius: value)),
     ),
@@ -615,11 +615,11 @@ class _Size extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LabeledSlider(
-    label: ShotStrings.fontSize,
+    label: context.l10n.shotsFontSize,
     value: layer.size,
     min: 0.03,
     max: max,
-    format: _percent,
+    format: (value) => context.l10n.percent((value * 100).round()),
     onStart: notifier.remember,
     onChanged: (value) => notifier.changeLayer(layer.copyWith(size: value)),
   );
@@ -634,7 +634,7 @@ class _Turn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Rows([
     LabeledSlider(
-      label: ShotStrings.turn,
+      label: context.l10n.shotsTurn,
       value: layer.turn,
       min: -45,
       max: 45,
@@ -643,7 +643,7 @@ class _Turn extends StatelessWidget {
       onChanged: (value) => notifier.changeLayer(layer.copyWith(turn: value)),
     ),
     LabeledSlider(
-      label: ShotStrings.tilt,
+      label: context.l10n.shotsTilt,
       value: layer.tilt,
       min: -45,
       max: 45,
@@ -652,11 +652,11 @@ class _Turn extends StatelessWidget {
       onChanged: (value) => notifier.changeLayer(layer.copyWith(tilt: value)),
     ),
     LabeledSlider(
-      label: ShotStrings.opacity,
+      label: context.l10n.shotsOpacity,
       value: layer.opacity,
       min: 0,
       max: 1,
-      format: _percent,
+      format: (value) => context.l10n.percent((value * 100).round()),
       onStart: notifier.remember,
       onChanged: (value) =>
           notifier.changeLayer(layer.copyWith(opacity: value)),

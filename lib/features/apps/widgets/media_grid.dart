@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/apps_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../edit/widgets/media_thumbnail.dart';
@@ -13,16 +13,17 @@ class MediaGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 10,
       children: [
-        const Text(AppStrings.media, style: RejiText.section),
+        Text(l10n.media, style: RejiText.section),
         if (media.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: RejiSpace.xxl),
             child: Text(
-              AppsStrings.noMedia,
+              l10n.appsNoMedia,
               textAlign: TextAlign.center,
               style: RejiText.body.copyWith(color: context.reji.textMuted),
             ),
@@ -76,7 +77,7 @@ class _MediaCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         Text(
-          item.summary,
+          item.summary(context.l10n),
           style: RejiText.caption.copyWith(color: c.textMuted),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

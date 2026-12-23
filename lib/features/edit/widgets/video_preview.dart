@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/edit_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/scene/scene.dart';
 import '../../../core/scene/scene_painters.dart';
@@ -25,6 +25,7 @@ class VideoPreview extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final state = ref.watch(editProvider(projectId));
     final plan = state.plan;
     final layers = composeScene(plan, state.position, _height);
@@ -57,7 +58,7 @@ class VideoPreview extends ConsumerWidget {
                 if (state.isLoaded && state.clips.isEmpty)
                   Center(
                     child: Text(
-                      EditStrings.empty,
+                      l10n.editEmpty,
                       textScaler: TextScaler.noScaling,
                       style: RejiText.body.copyWith(
                         color: context.reji.textMuted,

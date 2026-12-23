@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:reji_core/reji_core.dart';
 
-import '../../../core/constants/production_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/services/i_storage_service.dart';
@@ -71,7 +71,9 @@ class ClaudeRepo {
               : source;
         } on RecorderException catch (error) {
           return Left(
-            ClaudeFailure(ProductionStrings.claudeStopped(error.message)),
+            ClaudeFailure(
+              L10n.current.productionClaudeStoppedWith(error.message),
+            ),
           );
         }
         return _createRequest(
@@ -112,9 +114,12 @@ class ClaudeRepo {
         : await _production.takeMessages(db, projectId);
     return ClaudeRequest(
       prompt: sessionId == null
-          ? ProductionStrings.startPrompt(row['title']! as String, projectId)
+          ? L10n.current.productionStartPrompt(
+              row['title']! as String,
+              projectId,
+            )
           : messages.isEmpty
-          ? ProductionStrings.continuePrompt
+          ? L10n.current.productionContinuePrompt
           : messages.join('\n\n'),
       folder: folder,
       canReadCode: canRead,

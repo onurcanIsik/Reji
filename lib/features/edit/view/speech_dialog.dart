@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/edit_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/widgets/reji_dialog.dart';
 
@@ -12,23 +11,24 @@ class SpeechDialog extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final controller = useTextEditingController();
     useListenable(controller);
 
     return RejiDialog(
-      title: EditStrings.speechTitle,
+      title: l10n.editSpeechTitle,
       width: 480,
-      note: EditStrings.speechNote,
+      note: l10n.editSpeechNote,
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text(AppStrings.cancel),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: controller.text.trim().isEmpty
               ? null
               : () => Navigator.pop(context, controller.text.trim()),
-          child: const Text(EditStrings.addSpeech),
+          child: Text(l10n.editAddSpeech),
         ),
       ],
       child: TextField(
@@ -38,8 +38,8 @@ class SpeechDialog extends HookWidget {
         maxLines: 8,
         maxLength: 400,
         style: RejiText.body,
-        decoration: const InputDecoration(
-          hintText: EditStrings.speechHint,
+        decoration: InputDecoration(
+          hintText: l10n.editSpeechHint,
           counterText: '',
         ),
       ),

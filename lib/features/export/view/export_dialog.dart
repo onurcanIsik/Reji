@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/export_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/project.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -24,6 +23,7 @@ class ExportDialog extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final c = context.reji;
     final provider = exportProvider((id: project.id, title: project.title));
     final state = ref.watch(provider);
@@ -31,28 +31,25 @@ class ExportDialog extends ConsumerWidget {
     final folder = ref.watch(settingsProvider.select((s) => s.outputFolder));
 
     return RejiDialog(
-      title: AppStrings.export,
+      title: l10n.export,
       width: 720,
       note: displayPath(folder),
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text(ExportStrings.backToEditor),
+          child: Text(l10n.exportBackToEditor),
         ),
         if (state.isRunning)
-          OutlinedButton(
-            onPressed: notifier.stop,
-            child: const Text(ExportStrings.stop),
-          )
+          OutlinedButton(onPressed: notifier.stop, child: Text(l10n.exportStop))
         else if (state.isDone)
           FilledButton(
             onPressed: notifier.reveal,
-            child: const Text(ExportStrings.showInFinder),
+            child: Text(l10n.exportShowInFinder),
           )
         else
           FilledButton(
             onPressed: state.isEmpty ? null : notifier.start,
-            child: const Text(AppStrings.export),
+            child: Text(l10n.export),
           ),
       ],
       child: SizedBox(
@@ -73,14 +70,14 @@ class ExportDialog extends ConsumerWidget {
                   spacing: 14,
                   children: [
                     FormRow(
-                      label: ExportStrings.fileName,
+                      label: l10n.exportFileName,
                       child: RejiTextField(
                         initialValue: state.fileName,
                         onChanged: notifier.setFileName,
                       ),
                     ),
                     FormRow(
-                      label: ExportStrings.resolution,
+                      label: l10n.exportResolution,
                       child: RejiSelect(
                         options: {
                           for (final r in ExportResolution.values) r: r.label,
@@ -90,19 +87,16 @@ class ExportDialog extends ConsumerWidget {
                       ),
                     ),
                     FormRow(
-                      label: ExportStrings.frameRate,
+                      label: l10n.exportFrameRate,
                       child: RejiSegments(
-                        options: const {
-                          30: ExportStrings.fps30,
-                          60: ExportStrings.fps60,
-                        },
+                        options: const {30: '30 fps', 60: '60 fps'},
                         selected: state.fps,
                         onSelected: notifier.setFps,
                       ),
                     ),
                     if (state.isBilingual)
                       FormRow(
-                        label: AppStrings.language,
+                        label: l10n.language,
                         child: RejiSegments(
                           options: {
                             for (final l in VideoLanguage.values) l: l.label,
@@ -113,9 +107,7 @@ class ExportDialog extends ConsumerWidget {
                       ),
                     const Spacer(),
                     if (state.error ??
-                            (state.hasDraftVoice
-                                ? ExportStrings.draftVoice
-                                : null)
+                            (state.hasDraftVoice ? l10n.exportDraftVoice : null)
                         case final note?)
                       Text(
                         note,
@@ -130,12 +122,12 @@ class ExportDialog extends ConsumerWidget {
                     else
                       Text(
                         state.isEmpty
-                            ? ExportStrings.nothing
+                            ? l10n.exportNothing
                             : [
                                 for (final l in state.languages)
                                   '${state.fileName}-${l.name}.mp4',
                                 if (state.shotCount > 0)
-                                  ExportStrings.shotCount(state.shotCount),
+                                  l10n.exportShotCount(state.shotCount),
                               ].join('\n'),
                         style: RejiText.mono.copyWith(color: c.textMuted),
                       ),
@@ -157,6 +149,7 @@ class _FileList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
 
     return Container(
@@ -184,9 +177,9 @@ class _FileList extends StatelessWidget {
                       ),
                     ),
                     Text(switch (file.progress) {
-                      _ when file.path != null => ExportStrings.done,
-                      final progress? => ExportStrings.percent(progress),
-                      null => ExportStrings.queued,
+                      _ when file.path != null => l10n.exportDone,
+                      final progress? => l10n.percent((progress * 100).round()),
+                      null => l10n.exportQueued,
                     }, style: RejiText.caption.copyWith(color: c.textMuted)),
                   ],
                 ),

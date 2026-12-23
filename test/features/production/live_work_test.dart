@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reji/core/theme/reji_theme.dart';
 import 'package:reji/core/widgets/claude_pointer.dart';
 import 'package:reji/features/claude/repo/claude_state.dart';
 import 'package:reji/features/claude/services/i_claude_service.dart';
 import 'package:reji/features/production/widgets/live_work.dart';
+
+import '../../helpers/test_app.dart';
 
 void main() {
   ClaudeAction action(
@@ -21,13 +22,10 @@ void main() {
     endedAt: isDone ? DateTime.now() : null,
   );
 
-  Future<void> pump(WidgetTester tester, List<ClaudeAction> actions) =>
-      tester.pumpWidget(
-        MaterialApp(
-          theme: buildRejiTheme(),
-          home: Center(child: LiveWork(actions)),
-        ),
-      );
+  Future<void> pump(WidgetTester tester, List<ClaudeAction> actions) {
+    tester.useSystemLanguage('tr');
+    return tester.pumpWidget(testApp(Center(child: LiveWork(actions))));
+  }
 
   testWidgets('types the code and points at the current work', (tester) async {
     await pump(tester, const []);

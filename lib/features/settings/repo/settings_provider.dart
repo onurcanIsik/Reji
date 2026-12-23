@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/storage_service.dart';
@@ -43,6 +45,10 @@ class SettingsNotifier extends Notifier<SettingsState> {
         allowed ? permissions.add(permission) : permissions.remove(permission);
         return s.copyWith(permissions: permissions);
       });
+
+  /// Null follows the system.
+  Future<void> setLocale(Locale? value) =>
+      _change((s) => s.copyWith(locale: () => value));
 
   Future<void> setVoice(VoiceOption value) =>
       _change((s) => s.copyWith(voice: value));

@@ -12,6 +12,7 @@ import 'package:reji/features/export/repo/export_repo.dart';
 import '../../helpers/fake_claude.dart';
 import '../../helpers/fake_recorder.dart';
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 void main() {
@@ -31,6 +32,7 @@ void main() {
     if (!isEmpty) await addSampleEdit(storage);
     final db = await storage.database;
     await db.insert('settings', {'key': 'output_folder', 'value': folder.path});
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -40,10 +42,7 @@ void main() {
           FakeRecorder().asOverride,
           render.asOverride,
         ],
-        child: MaterialApp(
-          theme: buildRejiTheme(),
-          home: const EditView(project: sampleProject),
-        ),
+        child: testApp(const EditView(project: sampleProject)),
       ),
     );
     await tester.pumpAndSettle();

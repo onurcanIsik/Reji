@@ -6,8 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
-import '../../../core/constants/export_strings.dart';
-import '../../../core/constants/shot_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/shot.dart';
 import '../../../core/models/shot_layouts.dart';
 import '../../../core/models/video_brief.dart';
@@ -174,7 +173,7 @@ class ShotsNotifier extends Notifier<ShotsState> {
           ShotBackground(color: palette.color, color2: palette.color2),
       textColor: _titleOf(previous)?.color ?? palette.text,
       font: _titleOf(previous)?.font ?? state.font,
-      title: ShotStrings.newTitle,
+      title: L10n.current.shotsNewTitle,
       media: recordings.isEmpty
           ? null
           : recordings[used % recordings.length].name,
@@ -336,7 +335,7 @@ class ShotsNotifier extends Notifier<ShotsState> {
       background: shot.background,
       textColor: texts.firstOrNull?.color ?? 0xFFFFFFFF,
       font: texts.firstOrNull?.font ?? 'Inter',
-      title: texts.firstOrNull?.text ?? ShotStrings.newTitle,
+      title: texts.firstOrNull?.text ?? L10n.current.shotsNewTitle,
       subtitle: texts.elementAtOrNull(1)?.text ?? '',
     );
     var phone = phones.length;
@@ -395,7 +394,7 @@ class ShotsNotifier extends Notifier<ShotsState> {
         id: newShotId(),
         kind: LayerKind.text,
         size: 0.028,
-        text: ShotStrings.newText,
+        text: L10n.current.shotsNewText,
         font: title?.font ?? 'Inter',
         weight: 600,
         color: title?.color ?? 0xFFFFFFFF,
@@ -429,7 +428,7 @@ class ShotsNotifier extends Notifier<ShotsState> {
     } on ProgramException catch (error) {
       _fail(error.message);
     } on FileSystemException {
-      _fail(ShotStrings.badImage);
+      _fail(L10n.current.shotsBadImage);
     }
     return null;
   }
@@ -458,7 +457,7 @@ class ShotsNotifier extends Notifier<ShotsState> {
     } on ProgramException catch (error) {
       _fail(error.message);
     } on FileSystemException {
-      _fail(ShotStrings.badFont);
+      _fail(L10n.current.shotsBadFont);
     }
   }
 
@@ -515,7 +514,8 @@ class ShotsNotifier extends Notifier<ShotsState> {
       final settings = await ref.read(settingsProvider.notifier).saved;
       final title = fileSlug(await _title());
       final folder = ExportRepo.folderPath(settings.outputFolder);
-      final name = '${title.isEmpty ? 'app' : title}-${ExportStrings.shots}';
+      final name =
+          '${title.isEmpty ? 'app' : title}-${L10n.current.exportShots}';
       final target = isAll
           ? ExportRepo.freePath(folder, name, '')
           : p.join(folder, name);
@@ -546,9 +546,9 @@ class ShotsNotifier extends Notifier<ShotsState> {
       }
       return target;
     } on ProgramException catch (error) {
-      _fail(ShotStrings.failed(error.message));
+      _fail(L10n.current.shotsFailed(error.message));
     } on FileSystemException {
-      _fail(ExportStrings.noFolder);
+      _fail(L10n.current.exportNoFolder);
     } finally {
       if (ref.mounted) state = state.copyWith(isExporting: false);
     }

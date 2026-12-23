@@ -3,9 +3,8 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:file_selector/file_selector.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/new_video_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/video_brief.dart';
 
 class NewVideoRepo {
@@ -27,12 +26,12 @@ class NewVideoRepo {
   ];
 
   Future<String?> pickFolder() =>
-      getDirectoryPath(confirmButtonText: AppStrings.select);
+      getDirectoryPath(confirmButtonText: L10n.current.select);
 
   Future<Either<Failure, AppProject>> inspect(String path) async {
     try {
       final pubspec = File('$path/pubspec.yaml');
-      if (!pubspec.existsSync()) return const Left(_notFlutter);
+      if (!pubspec.existsSync()) return Left(_notFlutter);
 
       final content = pubspec.readAsStringSync();
       final name = RegExp(
@@ -43,7 +42,7 @@ class NewVideoRepo {
         r'^\s+sdk:\s*flutter\s*$',
         multiLine: true,
       ).hasMatch(content);
-      if (name == null || !usesFlutter) return const Left(_notFlutter);
+      if (name == null || !usesFlutter) return Left(_notFlutter);
 
       return Right(
         AppProject(
@@ -60,11 +59,12 @@ class NewVideoRepo {
         ),
       );
     } on FileSystemException {
-      return const Left(ProjectFailure(NewVideoStrings.unreadableFolder));
+      return Left(ProjectFailure(L10n.current.newVideoUnreadableFolder));
     }
   }
 
-  static const _notFlutter = ProjectFailure(NewVideoStrings.notFlutter);
+  static ProjectFailure get _notFlutter =>
+      ProjectFailure(L10n.current.newVideoNotFlutter);
 
   String _displayName(String name) => name
       .split('_')

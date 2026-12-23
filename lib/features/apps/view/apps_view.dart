@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app/screen_bar.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/apps_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../home/repo/home_provider.dart';
 import '../../new_video/view/start_video.dart';
@@ -16,6 +15,7 @@ class AppsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final state = ref.watch(appsProvider);
     final notifier = ref.read(appsProvider.notifier);
     final projects = ref.watch(homeProvider.select((s) => s.projects));
@@ -29,12 +29,12 @@ class AppsView extends ConsumerWidget {
     return Column(
       children: [
         ScreenBar(
-          title: AppStrings.apps,
+          title: l10n.apps,
           actions: [
             if (app != null)
               FilledButton(
                 onPressed: () => startVideo(context, ref, app: app.project),
-                child: Text(AppsStrings.makeVideoFor(app.name)),
+                child: Text(l10n.appsMakeVideo(app.name)),
               ),
           ],
         ),
@@ -67,7 +67,7 @@ class AppsView extends ConsumerWidget {
                 Expanded(
                   child: Center(
                     child: Text(
-                      AppsStrings.empty,
+                      l10n.appsEmpty,
                       style: RejiText.body.copyWith(
                         color: context.reji.textMuted,
                       ),

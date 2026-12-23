@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/production_strings.dart';
+import '../../../core/constants/app_names.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/production_step.dart';
 import '../../../core/theme/reji_theme.dart';
 
@@ -21,6 +21,7 @@ class ActivityPanel extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final controller = useTextEditingController();
     final scroll = useScrollController();
@@ -44,7 +45,7 @@ class ActivityPanel extends HookWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 16, 14, 6),
           child: Text(
-            AppStrings.claude,
+            AppNames.claude,
             style: RejiText.bodyStrong.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
@@ -83,16 +84,13 @@ class ActivityPanel extends HookWidget {
                   maxLines: null,
                   expands: true,
                   textAlignVertical: TextAlignVertical.top,
-                  decoration: const InputDecoration(
-                    hintText: ProductionStrings.messageHint,
-                    contentPadding: EdgeInsets.all(10),
+                  decoration: InputDecoration(
+                    hintText: l10n.productionMessageHint,
+                    contentPadding: const EdgeInsets.all(10),
                   ),
                 ),
               ),
-              OutlinedButton(
-                onPressed: send,
-                child: const Text(AppStrings.send),
-              ),
+              OutlinedButton(onPressed: send, child: Text(l10n.send)),
             ],
           ),
         ),
@@ -122,7 +120,7 @@ class _ActivityRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SelectableText(entry.message, style: RejiText.body),
-                Text(entry.source, style: muted),
+                Text(entry.source ?? context.l10n.productionYou, style: muted),
               ],
             ),
           ),

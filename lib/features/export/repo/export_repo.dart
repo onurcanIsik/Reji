@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:path/path.dart' as p;
 
-import '../../../core/constants/export_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/models/video_plan.dart';
@@ -67,7 +67,7 @@ class ExportRepo {
     try {
       await Directory(p.dirname(output)).create(recursive: true);
     } on FileSystemException {
-      throw const ExportException(ExportStrings.noFolder);
+      throw ExportException(L10n.current.exportNoFolder);
     }
     // Errors inside a `yield*` skip the catch clauses around it.
     yield* _render
@@ -84,8 +84,8 @@ class ExportRepo {
         .handleError(
           (Object error) => throw ExportException(
             error is ProgramException
-                ? ExportStrings.failed(error.message)
-                : ExportStrings.noFolder,
+                ? L10n.current.exportFailed(error.message)
+                : L10n.current.exportNoFolder,
           ),
           test: (error) =>
               error is ProgramException || error is FileSystemException,

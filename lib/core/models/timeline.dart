@@ -1,21 +1,8 @@
 import 'package:equatable/equatable.dart';
 
-import '../constants/app_strings.dart';
-import '../constants/model_strings.dart';
-import '../utils/time_format.dart';
 import 'video_brief.dart';
 
-enum TimelineTrack {
-  video(ModelStrings.trackVideo),
-  text(ModelStrings.trackText),
-  transition(ModelStrings.trackTransition),
-  narration(AppStrings.narration),
-  music(ModelStrings.trackMusic);
-
-  const TimelineTrack(this.label);
-
-  final String label;
-}
+enum TimelineTrack { video, text, transition, narration, music }
 
 /// Times are in seconds.
 class TimelineClip extends Equatable {
@@ -62,15 +49,6 @@ class TimelineClip extends Equatable {
   final String? effect;
 
   String get mediaName => media ?? label;
-
-  /// What the timeline shows.
-  String get title => switch (track) {
-    TimelineTrack.transition =>
-      TransitionKind.values.asNameMap()[label]?.label ?? label,
-    TimelineTrack.music => ModelStrings.music(label, volume),
-    TimelineTrack.text => label.replaceAll('*', ''),
-    _ => label,
-  };
 
   double get length => end - start;
 
@@ -137,58 +115,24 @@ class TimelineChange extends Equatable {
   List<Object?> get props => [before, after];
 }
 
-enum TransitionKind {
-  fade(ModelStrings.fade),
-  slide(ModelStrings.slide),
-  push(ModelStrings.push),
-  zoom(ModelStrings.zoomThrough),
-  flip(ModelStrings.flip),
-  circle(ModelStrings.circle);
-
-  const TransitionKind(this.label);
-
-  final String label;
-}
+enum TransitionKind { fade, slide, push, zoom, flip, circle }
 
 /// How a recording moves while it plays.
-enum PictureEffect {
-  zoom(ModelStrings.slowZoom),
-  tilt(ModelStrings.tilt),
-  float(ModelStrings.float),
-  rise(ModelStrings.riseIn),
-  still(ModelStrings.still);
-
-  const PictureEffect(this.label);
-
-  final String label;
-}
+enum PictureEffect { zoom, tilt, float, rise, still }
 
 /// How a text appears.
-enum TextEffect {
-  rise(ModelStrings.wordByWord),
-  pop(ModelStrings.pop),
-  type(ModelStrings.typewriter),
-  still(ModelStrings.still);
-
-  const TextEffect(this.label);
-
-  final String label;
-}
+enum TextEffect { rise, pop, type, still }
 
 enum MediaKind {
-  recording(ModelStrings.recordedByClaude),
-  image(ModelStrings.image),
-  audio(ModelStrings.audio),
+  recording,
+  image,
+  audio,
 
   /// Made with the natural voice, which may be published.
-  speech(ModelStrings.speech),
+  speech,
 
   /// Made with the voices of macOS, which may not be published.
-  voice(ModelStrings.draftVoice);
-
-  const MediaKind(this.label);
-
-  final String label;
+  voice;
 
   bool get isAudio => this == audio || this == speech || this == voice;
 }
@@ -211,11 +155,6 @@ class MediaItem extends Equatable {
 
   /// Null for sample media.
   final String? path;
-
-  String get summary => switch (length) {
-    final length? => '${kind.label}, ${shortTime(length)}',
-    null => kind.label,
-  };
 
   @override
   List<Object?> get props => [name, kind, color, length, path];

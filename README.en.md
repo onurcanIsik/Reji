@@ -18,7 +18,7 @@
 
 </div>
 
-![The Reji video editor](docs/images/editor.png)
+![The Reji video editor](docs/images/editor.en.png)
 
 Reji is an open-source macOS app. Claude studies your project, writes the script, opens your app in the simulator to record the scenes, then adds the voiceover and edits the video. You watch it happen live and change anything you like, by hand or by writing to Claude.
 
@@ -40,7 +40,7 @@ The same message also produced the store screenshots below.
 ![Four store screenshots made with Reji](docs/images/magaza-gorselleri.png)
 
 > [!NOTE]
-> Reji is in development. There is no download yet, so you need to build it from source. It works only with Flutter projects that support iOS. **The interface is in Turkish for now**; this page gives the English meaning of the buttons you need. The videos themselves can be in Turkish, English or both.
+> Reji is in development. There is no download yet, so you need to build it from source. It works only with Flutter projects that support iOS. The interface and the videos can be in English or Turkish.
 
 ## Features
 
@@ -89,24 +89,26 @@ flutter pub get
 flutter run -d macos
 ```
 
-When everything is ready, the bottom left corner says **Claude Code hazır** (Claude Code is ready).
+When everything is ready, the bottom left corner says **Claude Code is ready**.
 
 ### Install the lifelike voices
 
-Download the voice model in **Ayarlar → Seslendirme** (Settings → Voiceover). It takes about 3.2 GB and is downloaded once. The first voiceover takes a little longer because the Python packages it needs are downloaded too. After that it takes a few seconds.
+Download the voice model in **Settings → Voiceover**. It takes about 3.2 GB and is downloaded once. The first voiceover takes a little longer because the Python packages it needs are downloaded too. After that it takes a few seconds.
 
 ## Usage
 
-1. Click **Yeni video** (New video) and choose your app's folder. You can ask for a video, store screenshots or both.
-2. Click **Başlat** (Start). Claude studies the project and writes the script. Unless you let it skip this step in the settings, it asks for your approval before recording.
+1. Click **New video** and choose your app's folder. You can ask for a video, store screenshots or both.
+2. Click **Start**. Claude studies the project and writes the script. Unless you let it skip this step in the settings, it asks for your approval before recording.
 3. Watch the scenes on the phone in the middle as they are recorded. The first build can take a few minutes.
 4. The editor opens by itself when editing starts. Change things by hand or write to Claude: "turn the music down", "shorten the first text".
-5. Click **Mağaza görselleri** (Store screenshots) to edit the screenshots.
-6. Click **Dışa aktar** (Export). Files are saved in `~/Movies/Reji` by default.
+5. Click **Store screenshots** to edit the screenshots.
+6. Click **Export**. Files are saved in `~/Movies/Reji` by default.
+
+Reji follows the language of your Mac: Turkish on a Turkish Mac, English on any other. You can change it in **Settings → General**. Claude answers in the language you write in.
 
 Usage counts towards the limits of your own Claude account.
 
-![The store screenshot editor](docs/images/magaza-editoru.png)
+![The store screenshot editor](docs/images/magaza-editoru.en.png)
 
 ### Before you publish
 
@@ -117,7 +119,7 @@ Usage counts towards the limits of your own Claude account.
 
 ### Using it from a terminal
 
-While Reji is open, you can also manage your projects from your own Claude Code session. Copy the command in **Ayarlar → Claude bağlantısı** (Settings → Claude connection) and run it once in a terminal.
+While Reji is open, you can also manage your projects from your own Claude Code session. Copy the command in **Settings → Claude connection** and run it once in a terminal.
 
 ## Privacy and permissions
 
@@ -135,10 +137,10 @@ To report a vulnerability, use [private reporting](https://github.com/onurcanIsi
 
 | What you see | What to do |
 | --- | --- |
-| "Claude Code kurulu değil" (Claude Code is not installed) | Install Claude Code, sign in once and reopen Reji. |
-| "reji-mcp bulunamadı" (reji-mcp was not found) | Run `flutter clean` and build again. `reji-mcp` is built together with the app. |
-| "Bağlantı portu dolu" (the connection port is in use) | Another copy of Reji may be open. Close it. |
-| "Claude, Reji'ye bağlanamadı" (Claude could not connect to Reji) | Reopen Reji and send your message again. |
+| "Claude Code is not installed" | Install Claude Code, sign in once and reopen Reji. |
+| "reji-mcp was not found" | Run `flutter clean` and build again. `reji-mcp` is built together with the app. |
+| "The connection port is in use" | Another copy of Reji may be open. Close it. |
+| "Claude could not connect to Reji" | Reopen Reji and send your message again. |
 | Recording does not start | Check that your project runs in the simulator with `flutter run`. |
 | The voice model does not install | Run `brew install uv` and check your free disk space. |
 
@@ -164,7 +166,7 @@ flutter test
 (cd packages/reji_mcp && dart test)
 ```
 
-Code comments are short and in English. Texts in the interface live in `lib/core/constants/`. The [architecture notes](docs/mimari.md) and the full [contributing guide](CONTRIBUTING.md) are in Turkish.
+Code comments are short and in English. Texts in the interface live in `lib/l10n/`. To add a language, copy `app_en.arb` to `app_<code>.arb`, translate it, run `flutter gen-l10n` and add the code to `CFBundleLocalizations` in `macos/Runner/Info.plist`. The [architecture notes](docs/mimari.md) and the full [contributing guide](CONTRIBUTING.md) are in Turkish.
 
 ## License
 

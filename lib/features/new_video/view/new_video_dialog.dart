@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/new_video_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/video_brief.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/utils/paths.dart';
@@ -20,22 +20,23 @@ class NewVideoDialog extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final state = ref.watch(newVideoProvider(app));
     final notifier = ref.read(newVideoProvider(app).notifier);
     final brief = state.brief;
 
     return RejiDialog(
-      title: AppStrings.newVideo,
+      title: l10n.newVideo,
       width: 602,
-      note: NewVideoStrings.note,
+      note: l10n.newVideoNote,
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text(AppStrings.cancel),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: brief == null ? null : () => Navigator.pop(context, brief),
-          child: const Text(NewVideoStrings.start),
+          child: Text(l10n.newVideoStart),
         ),
       ],
       child: Column(
@@ -43,29 +44,29 @@ class NewVideoDialog extends ConsumerWidget {
         spacing: 18,
         children: [
           FormRow(
-            label: AppStrings.project,
+            label: l10n.project,
             child: Row(
               spacing: RejiSpace.sm,
               children: [
                 Expanded(child: _PathBox(state.path)),
                 OutlinedButton(
                   onPressed: notifier.pickFolder,
-                  child: const Text(NewVideoStrings.pickFolder),
+                  child: Text(l10n.newVideoPickFolder),
                 ),
               ],
             ),
           ),
           ProjectSummary(state),
           FormRow(
-            label: NewVideoStrings.output,
+            label: l10n.newVideoOutput,
             child: RejiSegments(
-              options: {for (final v in VideoOutput.values) v: v.label},
+              options: {for (final v in VideoOutput.values) v: v.label(l10n)},
               selected: state.output,
               onSelected: notifier.setOutput,
             ),
           ),
           FormRow(
-            label: AppStrings.language,
+            label: l10n.language,
             child: RejiSegments(
               options: {for (final v in VideoLanguage.values) v: v.label},
               selected: state.language,
@@ -73,9 +74,9 @@ class NewVideoDialog extends ConsumerWidget {
             ),
           ),
           FormRow(
-            label: AppStrings.narration,
+            label: l10n.narration,
             child: RejiSegments(
-              options: {for (final v in Narration.values) v: v.label},
+              options: {for (final v in Narration.values) v: v.label(l10n)},
               selected: state.narration,
               onSelected: notifier.setNarration,
             ),
@@ -84,7 +85,7 @@ class NewVideoDialog extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: RejiSpace.sm,
             children: [
-              const FormLabel(NewVideoStrings.guidance),
+              FormLabel(l10n.newVideoGuidance),
               SizedBox(
                 height: 76,
                 child: TextField(
@@ -93,9 +94,9 @@ class NewVideoDialog extends ConsumerWidget {
                   maxLines: null,
                   expands: true,
                   textAlignVertical: TextAlignVertical.top,
-                  decoration: const InputDecoration(
-                    hintText: NewVideoStrings.guidanceHint,
-                    contentPadding: EdgeInsets.all(10),
+                  decoration: InputDecoration(
+                    hintText: l10n.newVideoGuidanceHint,
+                    contentPadding: const EdgeInsets.all(10),
                   ),
                 ),
               ),
@@ -114,6 +115,7 @@ class _PathBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
 
     return Container(
@@ -126,7 +128,7 @@ class _PathBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(RejiRadius.control),
       ),
       child: Text(
-        path == null ? NewVideoStrings.noFolder : displayPath(path!),
+        path == null ? l10n.newVideoNoFolder : displayPath(path!),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: RejiText.mono.copyWith(

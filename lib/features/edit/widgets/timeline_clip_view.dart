@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/theme/reji_theme.dart';
 import 'timeline_painters.dart';
@@ -53,7 +55,7 @@ class TimelineClipView extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  clip.title,
+                  clip.title(context.l10n),
                   maxLines: 1,
                   softWrap: false,
                   overflow: TextOverflow.fade,

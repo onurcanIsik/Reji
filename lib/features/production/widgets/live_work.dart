@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../core/constants/production_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/utils/time_format.dart';
 import '../../../core/widgets/claude_pointer.dart';
@@ -30,6 +30,7 @@ class LiveWork extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final active = actions.where((a) => a.endedAt == null).lastOrNull;
     final edited = actions.where((a) => a.code.isNotEmpty).lastOrNull;
@@ -91,14 +92,14 @@ class LiveWork extends HookWidget {
                 for (final action in actions)
                   _Row(
                     _icon(action.work),
-                    describe(action),
+                    describe(action, l10n),
                     isActive: action.endedAt == null,
                     since: action.endedAt == null ? action.startedAt : null,
                   ),
                 if (active == null)
                   _Row(
                     Icons.more_horiz,
-                    ProductionStrings.thinking,
+                    l10n.productionThinking,
                     isActive: true,
                     since: since,
                   ),
@@ -142,20 +143,25 @@ class LiveWork extends HookWidget {
     ClaudeWork.shot => Icons.image_outlined,
   };
 
-  static String describe(ClaudeAction action) {
+  static String describe(ClaudeAction action, AppLocalizations l10n) {
     final ClaudeAction(:work, :target) = action;
     final isDone = action.endedAt != null;
     return switch (work) {
-      ClaudeWork.read => ProductionStrings.reading(target, isDone: isDone),
-      ClaudeWork.search => ProductionStrings.searching(target, isDone: isDone),
-      ClaudeWork.edit => ProductionStrings.editing(target, isDone: isDone),
-      ClaudeWork.build => ProductionStrings.building(isDone: isDone),
-      ClaudeWork.record => ProductionStrings.recording(target, isDone: isDone),
-      ClaudeWork.timeline => ProductionStrings.timeline,
-      ClaudeWork.voice => ProductionStrings.voicing,
-      ClaudeWork.music => ProductionStrings.music,
-      ClaudeWork.check => ProductionStrings.checking,
-      ClaudeWork.shot => ProductionStrings.shot(target),
+      ClaudeWork.read when isDone => l10n.productionHasRead(target),
+      ClaudeWork.read => l10n.productionReading(target),
+      ClaudeWork.search when isDone => l10n.productionSearched(target),
+      ClaudeWork.search => l10n.productionSearching(target),
+      ClaudeWork.edit when isDone => l10n.productionWrote(target),
+      ClaudeWork.edit => l10n.productionWriting(target),
+      ClaudeWork.build when isDone => l10n.productionBuilt,
+      ClaudeWork.build => l10n.productionBuilding,
+      ClaudeWork.record when isDone => l10n.productionRecorded(target),
+      ClaudeWork.record => l10n.productionRecording(target),
+      ClaudeWork.timeline => l10n.productionTimeline,
+      ClaudeWork.voice => l10n.productionVoicing,
+      ClaudeWork.music => l10n.productionMusic,
+      ClaudeWork.check => l10n.productionChecking,
+      ClaudeWork.shot => l10n.productionShot(target),
     };
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/apps_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/app_profile.dart';
 import '../../../core/models/shot.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -21,30 +21,31 @@ class AppDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
       children: [
         _Header(app),
         const SizedBox(height: RejiSpace.xxl),
         SettingsGroup(
-          title: AppStrings.project,
+          title: l10n.project,
           rows: [
             SettingsRow(
-              title: AppsStrings.projectFolder,
+              title: l10n.appsProjectFolder,
               subtitle: displayPath(app.project.path),
               trailing: OutlinedButton(
                 onPressed: notifier.changeFolder,
-                child: const Text(AppStrings.change),
+                child: Text(l10n.change),
               ),
             ),
           ],
         ),
         SettingsGroup(
-          title: AppsStrings.brand,
+          title: l10n.appsBrand,
           rows: [
             SettingsRow(
-              title: AppsStrings.videoFont,
-              subtitle: AppsStrings.videoFontNote,
+              title: l10n.appsVideoFont,
+              subtitle: l10n.appsVideoFontNote,
               trailing: RejiSelect(
                 width: 200,
                 options: {
@@ -55,19 +56,19 @@ class AppDetails extends StatelessWidget {
               ),
             ),
             SettingsRow(
-              title: AppsStrings.turkishSlogan,
+              title: l10n.appsTurkishSlogan,
               trailing: RejiTextField(
                 width: 340,
-                hint: AppsStrings.sloganHint,
+                hint: l10n.appsSloganHint,
                 initialValue: app.sloganTr,
                 onChanged: notifier.setSloganTr,
               ),
             ),
             SettingsRow(
-              title: AppsStrings.englishSlogan,
+              title: l10n.appsEnglishSlogan,
               trailing: RejiTextField(
                 width: 340,
-                hint: AppsStrings.sloganHint,
+                hint: l10n.appsSloganHint,
                 initialValue: app.sloganEn,
                 onChanged: notifier.setSloganEn,
               ),
@@ -97,7 +98,7 @@ class _Header extends StatelessWidget {
             children: [
               Text(app.name, style: RejiText.title),
               Text(
-                app.project.summary,
+                app.project.summary(context.l10n),
                 style: RejiText.body.copyWith(color: context.reji.textMuted),
               ),
             ],

@@ -1,19 +1,8 @@
-import '../constants/shot_strings.dart';
 import 'shot.dart';
 import 'video_brief.dart';
 
 /// Arrangements to start from.
-enum ShotLayout {
-  textTop(ShotStrings.layoutTop),
-  textBottom(ShotStrings.layoutBottom),
-  tilted(ShotStrings.layoutTilted),
-  close(ShotStrings.layoutClose),
-  duo(ShotStrings.layoutDuo);
-
-  const ShotLayout(this.label);
-
-  final String label;
-}
+enum ShotLayout { textTop, textBottom, tilted, close, duo }
 
 typedef ShotPalette = ({int color, int color2, int text});
 

@@ -1,35 +1,18 @@
 import 'package:equatable/equatable.dart';
 
-import '../constants/model_strings.dart';
-
-enum VideoOutput {
-  reel(ModelStrings.reel),
-  storeShots(ModelStrings.storeShots),
-  both(ModelStrings.reelAndShots);
-
-  const VideoOutput(this.label);
-
-  final String label;
-}
+enum VideoOutput { reel, storeShots, both }
 
 enum VideoLanguage {
-  tr(ModelStrings.turkishCode),
-  en(ModelStrings.englishCode),
-  both(ModelStrings.bothLanguages);
+  tr('TR'),
+  en('EN'),
+  both('TR + EN');
 
   const VideoLanguage(this.label);
 
   final String label;
 }
 
-enum Narration {
-  voice(ModelStrings.voice),
-  textOnly(ModelStrings.textOnly);
-
-  const Narration(this.label);
-
-  final String label;
-}
+enum Narration { voice, textOnly }
 
 class AppProject extends Equatable {
   const AppProject({
@@ -43,8 +26,6 @@ class AppProject extends Equatable {
   final String name;
   final List<String> platforms;
   final String? iconPath;
-
-  String get summary => ModelStrings.flutterProjectOn(platforms);
 
   @override
   List<Object?> get props => [path, name, platforms, iconPath];

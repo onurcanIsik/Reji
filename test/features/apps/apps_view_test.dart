@@ -12,6 +12,7 @@ import 'package:reji/features/new_video/repo/new_video_repo.dart';
 
 import '../../helpers/fake_recorder.dart';
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 class _FixedFolderRepo extends NewVideoRepo {
@@ -34,6 +35,7 @@ void main() {
     tester.view.physicalSize = RejiSize.minWindow;
     addTearDown(tester.view.reset);
     final storage = await sampleStorage();
+    tester.useSystemLanguage('tr');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

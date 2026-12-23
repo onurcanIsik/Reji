@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_strings.dart';
+import '../l10n/l10n.dart';
 import '../theme/reji_theme.dart';
 
 class EditorBar extends StatelessWidget {
@@ -17,6 +17,7 @@ class EditorBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
 
     return Container(
@@ -30,7 +31,7 @@ class EditorBar extends StatelessWidget {
         spacing: RejiSpace.sm,
         children: [
           IconButton(
-            tooltip: AppStrings.back,
+            tooltip: l10n.back,
             onPressed: () => Navigator.maybePop(context),
             icon: const Icon(Icons.arrow_back_ios_new, size: 13),
           ),

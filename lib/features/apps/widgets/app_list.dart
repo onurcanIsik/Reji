@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/apps_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/app_profile.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/widgets/app_icon_view.dart';
@@ -25,6 +25,7 @@ class AppList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
       children: [
@@ -33,7 +34,7 @@ class AppList extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 2),
             child: DeleteMenu(
               name: app.name,
-              note: AppsStrings.deleteNote(projectCounts[app.name] ?? 0),
+              note: l10n.appsDeleteNote(projectCounts[app.name] ?? 0),
               onDelete: () => onDelete(app),
               child: _AppRow(
                 app: app,
@@ -47,7 +48,7 @@ class AppList extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onAdd,
           icon: const Icon(Icons.add, size: RejiSize.icon),
-          label: const Text(AppsStrings.addApp),
+          label: Text(l10n.appsAddApp),
         ),
         if (state.failure case final failure?)
           Padding(
@@ -77,6 +78,7 @@ class _AppRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final radius = BorderRadius.circular(RejiRadius.control);
 
@@ -110,7 +112,7 @@ class _AppRow extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        AppsStrings.projectCount(projectCount),
+                        l10n.appsProjectCount(projectCount),
                         style: RejiText.caption.copyWith(color: c.textMuted),
                       ),
                     ],

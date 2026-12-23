@@ -7,10 +7,8 @@ import 'package:reji_core/reji_core.dart';
 
 import '../../../core/app/editor_bar.dart';
 import '../../../core/app/reji_route.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/new_video_strings.dart';
-import '../../../core/constants/production_strings.dart';
-import '../../../core/models/production_step.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/project.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/models/video_brief.dart';
@@ -42,6 +40,7 @@ class ProductionView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final c = context.reji;
     final state = ref.watch(productionProvider(project.id));
     ref.listen(claudeProvider.select((s) => s.lastEdit), (_, edit) {
@@ -59,7 +58,7 @@ class ProductionView extends ConsumerWidget {
         children: [
           EditorBar(
             title: project.title,
-            subtitle: '${project.app}, ${project.format}',
+            subtitle: '${project.app}, ${project.format(l10n)}',
             actions: [
               OutlinedButton(
                 onPressed: () => isRunning
@@ -67,15 +66,15 @@ class ProductionView extends ConsumerWidget {
                     : notifier.resume(project.id),
                 child: Text(
                   isRunning
-                      ? ProductionStrings.stop
+                      ? l10n.productionStop
                       : state.isWaiting
-                      ? NewVideoStrings.start
-                      : AppStrings.resume,
+                      ? l10n.newVideoStart
+                      : l10n.resume,
                 ),
               ),
               FilledButton(
                 onPressed: () => _openEditor(context),
-                child: const Text(ProductionStrings.openInEditor),
+                child: Text(l10n.productionOpenInEditor),
               ),
             ],
           ),
@@ -154,6 +153,7 @@ class _ProductionStatus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final active = isRunning ? state.activeStep : null;
 
@@ -168,10 +168,10 @@ class _ProductionStatus extends StatelessWidget {
         }, size: 8),
         Text(
           isRunning
-              ? active?.stage.title ?? ProductionStrings.working
+              ? active?.stage.label(l10n) ?? l10n.productionWorking
               : state.isPaused
-              ? ProductionStrings.stopped
-              : ProductionStrings.yourTurn,
+              ? l10n.productionStopped
+              : l10n.productionYourTurn,
           style: RejiText.body,
         ),
       ],

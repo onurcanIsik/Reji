@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/edit_strings.dart';
-import '../../../core/constants/production_strings.dart';
+import '../../../core/constants/app_names.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/production_step.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/theme/reji_theme.dart';
@@ -13,12 +13,13 @@ import '../../../core/widgets/status_dot.dart';
 import 'track_color.dart';
 
 enum _Tab {
-  claude(AppStrings.claude),
-  details(EditStrings.details);
+  claude,
+  details;
 
-  const _Tab(this.label);
-
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    claude => AppNames.claude,
+    details => l10n.editDetails,
+  };
 }
 
 class AssistantPanel extends HookWidget {
@@ -64,7 +65,7 @@ class AssistantPanel extends HookWidget {
             border: Border(bottom: BorderSide(color: c.line)),
           ),
           child: RejiSegments(
-            options: {for (final t in _Tab.values) t: t.label},
+            options: {for (final t in _Tab.values) t: t.label(context.l10n)},
             selected: tab.value,
             onSelected: (value) => tab.value = value,
           ),
@@ -94,6 +95,7 @@ class _Conversation extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
     final scroll = useScrollController();
     useEffect(() {
@@ -112,11 +114,11 @@ class _Conversation extends HookWidget {
         children: [
           if (activity.isEmpty)
             Text(
-              EditStrings.noConversation,
+              l10n.editNoConversation,
               style: RejiText.body.copyWith(color: c.textMuted),
             ),
           for (final entry in activity)
-            if (entry.source == ProductionStrings.you)
+            if (entry.source == null)
               Align(
                 alignment: Alignment.centerRight,
                 child: Container(
@@ -163,7 +165,7 @@ class _Working extends StatelessWidget {
         StatusDot(context.reji.working, size: 8),
         Expanded(
           child: Text(
-            action ?? ProductionStrings.working,
+            action ?? context.l10n.productionWorking,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: RejiText.body,
@@ -171,7 +173,7 @@ class _Working extends StatelessWidget {
         ),
         OutlinedButton(
           onPressed: onStop,
-          child: const Text(ProductionStrings.stop),
+          child: Text(context.l10n.productionStop),
         ),
       ],
     ),
@@ -184,12 +186,6 @@ class _Composer extends StatelessWidget {
     required this.selected,
     required this.onSend,
   });
-
-  static const _suggestions = [
-    EditStrings.shortenHook,
-    EditStrings.shortenVideo,
-    EditStrings.lowerMusic,
-  ];
 
   final TextEditingController controller;
   final TimelineClip? selected;
@@ -204,6 +200,7 @@ class _Composer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
 
     return Container(
@@ -219,7 +216,11 @@ class _Composer extends StatelessWidget {
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final suggestion in _suggestions)
+              for (final suggestion in [
+                l10n.editShortenHook,
+                l10n.editShortenVideo,
+                l10n.editLowerMusic,
+              ])
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     backgroundColor: Colors.transparent,
@@ -257,7 +258,7 @@ class _Composer extends StatelessWidget {
                         ),
                         Expanded(
                           child: Text(
-                            EditStrings.selected(clip.title),
+                            l10n.editSelected(clip.title(l10n)),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: RejiText.caption.copyWith(color: c.textSoft),
@@ -273,8 +274,8 @@ class _Composer extends StatelessWidget {
                     maxLines: null,
                     expands: true,
                     textAlignVertical: TextAlignVertical.top,
-                    decoration: const InputDecoration(
-                      hintText: EditStrings.messageHint,
+                    decoration: InputDecoration(
+                      hintText: l10n.editMessageHint,
                       filled: false,
                       contentPadding: EdgeInsets.zero,
                       border: InputBorder.none,
@@ -285,10 +286,7 @@ class _Composer extends StatelessWidget {
                 ),
                 Align(
                   alignment: Alignment.centerRight,
-                  child: FilledButton(
-                    onPressed: _send,
-                    child: const Text(AppStrings.send),
-                  ),
+                  child: FilledButton(onPressed: _send, child: Text(l10n.send)),
                 ),
               ],
             ),

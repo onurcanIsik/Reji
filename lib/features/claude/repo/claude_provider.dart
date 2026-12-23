@@ -4,9 +4,8 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reji_core/reji_core.dart';
 
-import '../../../core/constants/new_video_strings.dart';
-import '../../../core/constants/production_strings.dart';
 import '../../../core/failure.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/services/program_service.dart';
 import '../../../core/services/storage_service.dart';
 import '../../edit/repo/edit_provider.dart';
@@ -241,11 +240,12 @@ class ClaudeNotifier extends Notifier<ClaudeState> {
   }
 
   String _explain(ClaudeFailed failed) => switch (failed.error) {
-    ClaudeError.notInstalled => ProductionStrings.notInstalled,
-    ClaudeError.noFolder => NewVideoStrings.missingFolder,
-    ClaudeError.notLoggedIn => ProductionStrings.notLoggedIn,
-    ClaudeError.noBridge => ProductionStrings.noBridge,
-    _ => ProductionStrings.claudeStopped(failed.details),
+    ClaudeError.notInstalled => L10n.current.productionNotInstalled,
+    ClaudeError.noFolder => L10n.current.newVideoMissingFolder,
+    ClaudeError.notLoggedIn => L10n.current.productionNotLoggedIn,
+    ClaudeError.noBridge => L10n.current.productionNoBridge,
+    _ when failed.details.isEmpty => L10n.current.productionClaudeStopped,
+    _ => L10n.current.productionClaudeStoppedWith(failed.details),
   };
 
   void _end(int projectId) {

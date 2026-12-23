@@ -15,6 +15,7 @@ import 'package:reji/features/home/widgets/project_card.dart';
 
 import '../../helpers/fake_recorder.dart';
 import '../../helpers/fake_studio.dart';
+import '../../helpers/test_app.dart';
 import '../../helpers/test_storage.dart';
 
 class _FailingRepo extends HomeRepo {
@@ -34,6 +35,7 @@ Future<void> _pump(
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = RejiSize.minWindow;
   addTearDown(tester.view.reset);
+  tester.useSystemLanguage('tr');
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

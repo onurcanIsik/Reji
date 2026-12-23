@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_strings.dart';
+import '../constants/app_names.dart';
 import '../theme/reji_theme.dart';
 
 /// A mouse pointer with Claude's name on it.
@@ -33,7 +33,7 @@ class ClaudePointer extends StatelessWidget {
         borderRadius: BorderRadius.circular(RejiRadius.control),
       ),
       child: Text(
-        action == null ? AppStrings.claude : '${AppStrings.claude}: $action',
+        action == null ? AppNames.claude : '${AppNames.claude}: $action',
         style: RejiText.caption.copyWith(
           color: c.onAccent,
           fontWeight: FontWeight.w600,

@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/edit_strings.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/utils/time_format.dart';
@@ -33,6 +33,7 @@ class MediaPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return DropTarget(
       onDragDone: (details) =>
           onDrop([for (final file in details.files) file.path]),
@@ -44,14 +45,14 @@ class MediaPanel extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    AppStrings.media,
+                    l10n.media,
                     style: RejiText.bodyStrong.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: EditStrings.addMedia,
+                  tooltip: l10n.editAddMedia,
                   onPressed: onImport,
                   icon: const Icon(Icons.add),
                 ),
@@ -85,6 +86,7 @@ class _MediaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final muted = RejiText.caption.copyWith(color: context.reji.textMuted);
 
     final isPicture = item.kind == MediaKind.image;
@@ -121,7 +123,7 @@ class _MediaRow extends StatelessWidget {
               ),
               Text(
                 [
-                  item.kind.label,
+                  item.kind.label(context.l10n),
                   if (item.length case final length?) shortTime(length),
                 ].join(' · '),
                 style: muted,
@@ -132,7 +134,7 @@ class _MediaRow extends StatelessWidget {
           ),
         ),
         IconButton(
-          tooltip: EditStrings.addToVideo,
+          tooltip: l10n.editAddToVideo,
           onPressed: onAdd,
           icon: const Icon(Icons.playlist_add),
         ),

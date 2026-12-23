@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/edit_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/utils/time_format.dart';
 import '../repo/edit_provider.dart';
@@ -13,6 +13,7 @@ class TransportBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final c = context.reji;
     final state = ref.watch(editProvider(projectId));
     final notifier = ref.read(editProvider(projectId).notifier);
@@ -42,12 +43,12 @@ class TransportBar extends ConsumerWidget {
             ),
           ),
           IconButton(
-            tooltip: EditStrings.toStart,
+            tooltip: l10n.editToStart,
             onPressed: () => notifier.seek(0),
             icon: const Icon(Icons.skip_previous_outlined),
           ),
           IconButton(
-            tooltip: state.isPlaying ? EditStrings.pause : EditStrings.play,
+            tooltip: state.isPlaying ? l10n.editPause : l10n.editPlay,
             onPressed: notifier.togglePlay,
             icon: Icon(
               state.isPlaying ? Icons.pause : Icons.play_arrow,
@@ -56,7 +57,7 @@ class TransportBar extends ConsumerWidget {
             ),
           ),
           IconButton(
-            tooltip: EditStrings.toEnd,
+            tooltip: l10n.editToEnd,
             onPressed: () => notifier.seek(state.duration),
             icon: const Icon(Icons.skip_next_outlined),
           ),
@@ -83,6 +84,7 @@ class _SafeAreaToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.reji;
 
     return MergeSemantics(
@@ -104,7 +106,7 @@ class _SafeAreaToggle extends StatelessWidget {
             ),
             Flexible(
               child: Text(
-                EditStrings.safeArea,
+                l10n.editSafeArea,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: RejiText.body.copyWith(color: c.textSoft),

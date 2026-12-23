@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
-import '../../../core/constants/new_video_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/models/timeline.dart';
 import '../../../core/services/i_program_service.dart';
 import '../../../core/services/project_folder.dart';
@@ -33,7 +33,7 @@ class RecorderService implements IRecorderService {
   Future<String> prepare(int projectId, String source) async {
     _stopped.remove(projectId);
     if (!Directory(source).existsSync()) {
-      throw const RecorderException(NewVideoStrings.missingFolder);
+      throw RecorderException(L10n.current.newVideoMissingFolder);
     }
     final copy = await _copy(projectId);
     await Directory(copy).create(recursive: true);
