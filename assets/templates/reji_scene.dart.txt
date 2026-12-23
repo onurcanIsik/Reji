@@ -1,0 +1,123 @@
+// Reji plays the scenes of the video with this file. Do not edit it.
+// ignore_for_file: depend_on_referenced_packages
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+export 'package:flutter_test/flutter_test.dart' show find, Finder;
+
+typedef SceneScript = Future<void> Function(Scene scene);
+
+class Scene {
+  final _controller = LiveWidgetController(WidgetsBinding.instance);
+
+  Future<void> wait(double seconds) =>
+      Future.delayed(Duration(milliseconds: (seconds * 1000).round()));
+
+  /// Waits until the widget is on the screen.
+  Future<void> see(Finder finder, {double timeout = 5}) async {
+    final end = DateTime.now().add(
+      Duration(milliseconds: (timeout * 1000).round()),
+    );
+    while (finder.evaluate().isEmpty) {
+      if (DateTime.now().isAfter(end)) {
+        throw StateError('Not on the screen: ${finder.toString()}');
+      }
+      await wait(0.05);
+    }
+  }
+
+  Future<void> tap(Finder finder, {double then = 0.7}) async {
+    await see(finder);
+    await _controller.tap(finder.first, warnIfMissed: false);
+    await wait(then);
+  }
+
+  Future<void> type(
+    Finder field,
+    String text, {
+    double perLetter = 0.06,
+    double then = 0.5,
+  }) async {
+    await tap(field);
+    final editable = find.descendant(
+      of: field,
+      matching: find.byType(EditableText),
+      matchRoot: true,
+    );
+    final state = _controller.state<EditableTextState>(editable.first);
+    for (final end in List.generate(text.length, (i) => i + 1)) {
+      state.updateEditingValue(
+        TextEditingValue(
+          text: text.substring(0, end),
+          selection: TextSelection.collapsed(offset: end),
+        ),
+      );
+      await wait(perLetter);
+    }
+    await wait(then);
+  }
+
+  /// Presses the action key of the keyboard, such as send or done.
+  Future<void> submit(Finder field, {double then = 0.7}) async {
+    final editable = find.descendant(
+      of: field,
+      matching: find.byType(EditableText),
+      matchRoot: true,
+    );
+    final state = _controller.state<EditableTextState>(editable.first);
+    state.performAction(state.widget.textInputAction ?? TextInputAction.done);
+    await wait(then);
+  }
+
+  /// Drags the content up by [distance] logical pixels, or down if negative.
+  Future<void> scroll(
+    Finder finder,
+    double distance, {
+    double seconds = 1,
+    double then = 0.5,
+  }) async {
+    await see(finder);
+    await _controller.timedDrag(
+      finder.first,
+      Offset(0, -distance),
+      Duration(milliseconds: (seconds * 1000).round()),
+      warnIfMissed: false,
+    );
+    await wait(then);
+  }
+}
+
+/// Starts the app and plays the scene that Reji asks for.
+Future<void> playScenes(
+  FutureOr<void> Function() startApp,
+  Map<String, SceneScript> scenes,
+) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final signals = Directory('${Directory.systemTemp.path}/reji');
+  File signal(String name) => File('${signals.path}/$name');
+  if (!signal('scene').existsSync()) return startApp();
+
+  final name = signal('scene').readAsStringSync().trim();
+  try {
+    final script = scenes[name];
+    if (script == null) {
+      throw StateError('No scene "$name". Scenes: ${scenes.keys.join(', ')}');
+    }
+    await startApp();
+    await WidgetsBinding.instance.endOfFrame;
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    signal('ready').writeAsStringSync('');
+    while (!signal('go').existsSync()) {
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    }
+    await script(Scene());
+    signal('done').writeAsStringSync('');
+  } catch (error, stack) {
+    signal('error').writeAsStringSync(
+      '$error\n${stack.toString().split('\n').take(12).join('\n')}',
+    );
+  }
+}
