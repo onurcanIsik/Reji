@@ -5,7 +5,6 @@ import '../../../core/app/reji_route.dart';
 import '../../../core/app/screen_bar.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/models/project.dart';
-import '../../../core/models/video_brief.dart';
 import '../../../core/theme/reji_theme.dart';
 import '../../../core/widgets/delete_menu.dart';
 import '../../../core/widgets/failure_snack.dart';
@@ -13,7 +12,6 @@ import '../../../core/widgets/reji_segments.dart';
 import '../../edit/view/edit_view.dart';
 import '../../new_video/view/start_video.dart';
 import '../../production/view/production_view.dart';
-import '../../shots/view/shots_view.dart';
 import '../repo/home_provider.dart';
 import '../widgets/project_card.dart';
 import '../widgets/search_field.dart';
@@ -55,7 +53,7 @@ class HomeView extends ConsumerWidget {
               ? const Center(child: CircularProgressIndicator())
               : state.failure != null
               ? _Message(state.failure!.message)
-              : state.projects.isEmpty
+              : state.videos.isEmpty
               ? _Message(l10n.homeEmpty)
               : _ProjectGrid(
                   state.visibleProjects,
@@ -108,8 +106,6 @@ class _ProjectGrid extends StatelessWidget {
     rejiRoute<void>(
       project.status == ProjectStatus.recording
           ? ProductionView(project: project)
-          : project.output == VideoOutput.storeShots
-          ? ShotsView(project: project)
           : EditView(project: project),
     ),
   );

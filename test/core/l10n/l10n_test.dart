@@ -116,6 +116,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    await tap(find.text('Store screenshots'));
+    await tap(find.text('New screenshots'));
+    await tap(find.text('Cancel'));
+    await tap(find.text('Damla lansman'));
+    expect(find.text('Add screenshot'), findsOneWidget);
+    await tap(find.byTooltip('Back'));
     await tap(find.text('My apps'));
     await tap(find.text('Ritim'));
     await tap(find.text('Projects'));
@@ -123,9 +129,6 @@ void main() {
     await tap(find.text('Cancel'));
     await tap(find.text('Damla lansman'));
     await tap(find.text('Properties'));
-    await tap(find.text('Store screenshots'));
-    expect(find.text('Add screenshot'), findsOneWidget);
-    await tap(find.byTooltip('Back'));
     await tap(find.text('Export'));
     expect(find.text('Back to editor'), findsOneWidget);
   });

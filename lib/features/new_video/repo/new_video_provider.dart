@@ -6,17 +6,28 @@ import 'new_video_state.dart';
 
 final newVideoRepoProvider = Provider((ref) => const NewVideoRepo());
 
+/// What the dialog starts with.
+typedef NewVideoStart = ({AppProject? app, VideoOutput output});
+
 final newVideoProvider = NotifierProvider.autoDispose
-    .family<NewVideoNotifier, NewVideoState, AppProject?>(NewVideoNotifier.new);
+    .family<NewVideoNotifier, NewVideoState, NewVideoStart>(
+      NewVideoNotifier.new,
+    );
 
 class NewVideoNotifier extends Notifier<NewVideoState> {
-  NewVideoNotifier(this.initialApp);
+  NewVideoNotifier(this.start);
 
-  final AppProject? initialApp;
+  final NewVideoStart start;
 
   @override
-  NewVideoState build() =>
-      NewVideoState(path: initialApp?.path, app: initialApp);
+  NewVideoState build() => NewVideoState(
+    path: start.app?.path,
+    app: start.app,
+    output: start.output,
+    narration: start.output == VideoOutput.storeShots
+        ? Narration.textOnly
+        : Narration.voice,
+  );
 
   Future<void> pickFolder() async {
     final repo = ref.read(newVideoRepoProvider);

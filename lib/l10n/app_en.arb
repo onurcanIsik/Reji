@@ -156,7 +156,6 @@
   "editSpeechNote": "It is added at the playhead",
   "editSpeechHint": "What should it say?",
   "editCloseGaps": "Close gaps",
-  "editStoreShots": "Store screenshots",
   "editEmpty": "The timeline is still empty.",
   "editNoConversation": "Tell Claude what you want and watch the edit happen here.",
   "editAddingClip": "Adding a clip",
@@ -265,7 +264,7 @@
   "homeNoMatch": "No matching projects.",
   "modelReel": "Reel",
   "modelStoreShots": "Store screenshots",
-  "modelReelAndShots": "Both",
+  "modelReelAndShots": "Reel + screenshots",
   "modelVoice": "With voice",
   "modelTextOnly": "Text only",
   "modelFlutterProject": "Flutter project",
@@ -317,7 +316,7 @@
   "newVideoGuidance": "Guidance (optional)",
   "newVideoGuidanceHint": "For example: highlight group chat, keep it under 15 seconds",
   "newVideoNoFolder": "No folder chosen",
-  "newVideoPickFolderHint": "Choose the folder of the app to make a video of.",
+  "newVideoPickFolderHint": "Choose the folder of your app.",
   "newVideoRecognized": "Recognized",
   "newVideoUnreadableFolder": "The folder could not be read.",
   "newVideoMissingFolder": "The app's folder was not found. Choose it again in My apps.",
@@ -327,17 +326,6 @@
     "placeholders": {
       "app": {
         "type": "String"
-      }
-    }
-  },
-  "newVideoTitleNumbered": "{app} promo {number}",
-  "@newVideoTitleNumbered": {
-    "placeholders": {
-      "app": {
-        "type": "String"
-      },
-      "number": {
-        "type": "int"
       }
     }
   },
@@ -527,6 +515,26 @@
   },
   "settingsSystemLanguage": "System language",
   "shotsTitle": "Store screenshots",
+  "shotsNew": "New screenshots",
+  "shotsNewNote": "Claude takes the pictures and designs the screenshots.",
+  "shotsNewHint": "For example: highlight group chat, use dark colors",
+  "shotsNoProjects": "No screenshots yet. Start with New screenshots.",
+  "shotsProjectTitle": "{app} screenshots",
+  "@shotsProjectTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "shotsCount": "{count, plural, =0{no screenshots yet} =1{1 screenshot} other{{count} screenshots}}",
+  "@shotsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shotsText": "Text",
   "shotsPhone": "Phone",
   "shotsImage": "Image",

@@ -33,20 +33,19 @@ class HomeRepo {
 
   Future<Either<Failure, Project>> create(int appId, VideoBrief brief) =>
       _storage.run((db) async {
+        final isShots = brief.output == VideoOutput.storeShots;
         final earlier = await db.query(
           'projects',
           columns: ['id'],
-          where: 'app_id = ?',
-          whereArgs: [appId],
+          where: 'app_id = ? AND (output = ?) = ?',
+          whereArgs: [appId, VideoOutput.storeShots.name, isShots ? 1 : 0],
         );
+        final title = isShots
+            ? L10n.current.shotsProjectTitle(brief.app.name)
+            : L10n.current.newVideoTitle(brief.app.name);
         final id = await db.insert('projects', {
           'app_id': appId,
-          'title': earlier.isEmpty
-              ? L10n.current.newVideoTitle(brief.app.name)
-              : L10n.current.newVideoTitleNumbered(
-                  brief.app.name,
-                  earlier.length + 1,
-                ),
+          'title': earlier.isEmpty ? title : '$title ${earlier.length + 1}',
           'output': brief.output.name,
           'language': brief.language.name,
           'narration': brief.narration.name,

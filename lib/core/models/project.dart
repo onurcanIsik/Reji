@@ -34,6 +34,9 @@ class Project extends Equatable {
   /// Set for still image sets, which have no duration.
   final int? frameCount;
 
+  /// Has no video.
+  bool get isOnlyShots => output == VideoOutput.storeShots;
+
   @override
   List<Object?> get props => [
     id,

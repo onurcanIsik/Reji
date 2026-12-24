@@ -97,11 +97,11 @@ Download the voice model in **Settings → Voiceover**. It takes about 3.2 GB an
 
 ## Usage
 
-1. Click **New video** and choose your app's folder. You can ask for a video, store screenshots or both.
+1. Click **New video** and choose your app's folder. You can ask for store screenshots along with the video. For screenshots only, start from **Store screenshots → New screenshots**.
 2. Click **Start**. Claude studies the project and writes the script. Unless you let it skip this step in the settings, it asks for your approval before recording.
 3. Watch the scenes on the phone in the middle as they are recorded. The first build can take a few minutes.
 4. The editor opens by itself when editing starts. Change things by hand or write to Claude: "turn the music down", "shorten the first text".
-5. Click **Store screenshots** to edit the screenshots.
+5. Edit the screenshots under **Store screenshots** in the sidebar.
 6. Click **Export**. Files are saved in `~/Movies/Reji` by default.
 
 Reji follows the language of your Mac: Turkish on a Turkish Mac, English on any other. You can change it in **Settings → General**. Claude answers in the language you write in.

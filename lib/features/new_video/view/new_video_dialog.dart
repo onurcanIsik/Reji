@@ -13,22 +13,27 @@ import '../repo/new_video_provider.dart';
 import '../widgets/project_summary.dart';
 
 class NewVideoDialog extends ConsumerWidget {
-  const NewVideoDialog({super.key, this.app});
+  const NewVideoDialog({super.key, this.app, this.output = VideoOutput.reel});
 
   /// Preselected project.
   final AppProject? app;
 
+  /// Store screenshots alone are not a choice, they have their own screen.
+  final VideoOutput output;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final state = ref.watch(newVideoProvider(app));
-    final notifier = ref.read(newVideoProvider(app).notifier);
+    final provider = newVideoProvider((app: app, output: output));
+    final state = ref.watch(provider);
+    final notifier = ref.read(provider.notifier);
+    final isVideo = output != VideoOutput.storeShots;
     final brief = state.brief;
 
     return RejiDialog(
-      title: l10n.newVideo,
+      title: isVideo ? l10n.newVideo : l10n.shotsNew,
       width: 602,
-      note: l10n.newVideoNote,
+      note: isVideo ? l10n.newVideoNote : l10n.shotsNewNote,
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.pop(context),
@@ -57,14 +62,18 @@ class NewVideoDialog extends ConsumerWidget {
             ),
           ),
           ProjectSummary(state),
-          FormRow(
-            label: l10n.newVideoOutput,
-            child: RejiSegments(
-              options: {for (final v in VideoOutput.values) v: v.label(l10n)},
-              selected: state.output,
-              onSelected: notifier.setOutput,
+          if (isVideo)
+            FormRow(
+              label: l10n.newVideoOutput,
+              child: RejiSegments(
+                options: {
+                  for (final v in [VideoOutput.reel, VideoOutput.both])
+                    v: v.label(l10n),
+                },
+                selected: state.output,
+                onSelected: notifier.setOutput,
+              ),
             ),
-          ),
           FormRow(
             label: l10n.language,
             child: RejiSegments(
@@ -73,14 +82,15 @@ class NewVideoDialog extends ConsumerWidget {
               onSelected: notifier.setLanguage,
             ),
           ),
-          FormRow(
-            label: l10n.narration,
-            child: RejiSegments(
-              options: {for (final v in Narration.values) v: v.label(l10n)},
-              selected: state.narration,
-              onSelected: notifier.setNarration,
+          if (isVideo)
+            FormRow(
+              label: l10n.narration,
+              child: RejiSegments(
+                options: {for (final v in Narration.values) v: v.label(l10n)},
+                selected: state.narration,
+                onSelected: notifier.setNarration,
+              ),
             ),
-          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: RejiSpace.sm,
@@ -95,7 +105,9 @@ class NewVideoDialog extends ConsumerWidget {
                   expands: true,
                   textAlignVertical: TextAlignVertical.top,
                   decoration: InputDecoration(
-                    hintText: l10n.newVideoGuidanceHint,
+                    hintText: isVideo
+                        ? l10n.newVideoGuidanceHint
+                        : l10n.shotsNewHint,
                     contentPadding: const EdgeInsets.all(10),
                   ),
                 ),

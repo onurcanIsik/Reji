@@ -20,6 +20,7 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/)'a dayanır.
 
 ### Değişti
 
+- Mağaza görselleri menüde kendi bölümüne taşındı. Video olmadan yalnızca görsel de hazırlatılabilir.
 - **Lisans MIT + Commons Clause oldu.** Reji'yi satmak yasak, Reji ile yapılan videoları ve görselleri satmak serbest. Daha önce MIT ile yayımlanan sürümler MIT kalır.
 - Önizleme ile dışa aktarma aynı çizim motorunu kullanır, gördüğün video çıkan videodur.
 - Telefon, yanında yazı varken de ekrana tamamen sığar. Yazı yokken büyür.

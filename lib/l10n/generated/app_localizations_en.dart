@@ -297,9 +297,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editCloseGaps => 'Close gaps';
 
   @override
-  String get editStoreShots => 'Store screenshots';
-
-  @override
   String get editEmpty => 'The timeline is still empty.';
 
   @override
@@ -458,7 +455,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelStoreShots => 'Store screenshots';
 
   @override
-  String get modelReelAndShots => 'Both';
+  String get modelReelAndShots => 'Reel + screenshots';
 
   @override
   String get modelVoice => 'With voice';
@@ -584,8 +581,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newVideoNoFolder => 'No folder chosen';
 
   @override
-  String get newVideoPickFolderHint =>
-      'Choose the folder of the app to make a video of.';
+  String get newVideoPickFolderHint => 'Choose the folder of your app.';
 
   @override
   String get newVideoRecognized => 'Recognized';
@@ -604,11 +600,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String newVideoTitle(String app) {
     return '$app promo';
-  }
-
-  @override
-  String newVideoTitleNumbered(String app, int number) {
-    return '$app promo $number';
   }
 
   @override
@@ -902,6 +893,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shotsTitle => 'Store screenshots';
+
+  @override
+  String get shotsNew => 'New screenshots';
+
+  @override
+  String get shotsNewNote =>
+      'Claude takes the pictures and designs the screenshots.';
+
+  @override
+  String get shotsNewHint =>
+      'For example: highlight group chat, use dark colors';
+
+  @override
+  String get shotsNoProjects =>
+      'No screenshots yet. Start with New screenshots.';
+
+  @override
+  String shotsProjectTitle(String app) {
+    return '$app screenshots';
+  }
+
+  @override
+  String shotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count screenshots',
+      one: '1 screenshot',
+      zero: 'no screenshots yet',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get shotsText => 'Text';

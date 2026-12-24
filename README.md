@@ -97,11 +97,11 @@ Her şey hazırsa sol altta **Claude Code hazır** yazar.
 
 ## Kullanım
 
-1. **Yeni video**'ya bas, uygulamanın klasörünü seç. Video, mağaza görselleri ya da ikisini birden isteyebilirsin.
+1. **Yeni video**'ya bas, uygulamanın klasörünü seç. Yanında mağaza görsellerini de isteyebilirsin. Yalnızca görsel istiyorsan **Mağaza görselleri → Yeni görseller**'den başla.
 2. **Başlat** de. Claude projeni inceler ve metni yazar. Ayarlar'dan izin vermediysen çekimden önce onayını ister.
 3. Sahneler çekilirken ortadaki telefondan izle. İlk derleme birkaç dakika sürebilir.
 4. Kurgu başlayınca editör kendiliğinden açılır. İstediğini elle değiştir ya da Claude'a yaz: "müziği kıs", "ilk yazıyı kısalt".
-5. **Mağaza görselleri**'ne basıp görselleri düzenle.
+5. Görselleri soldaki menüden, **Mağaza görselleri**'nde düzenle.
 6. **Dışa aktar**. Dosyalar varsayılan olarak `~/Movies/Reji` klasörüne kaydedilir.
 
 Arayüz Türkçe ve İngilizce. Reji, Mac'inin dilini izler: Mac'in Türkçeyse Türkçe, değilse İngilizce açılır. **Ayarlar → Genel**'den değiştirebilirsin. Claude, ona hangi dilde yazarsan o dilde yanıt verir.

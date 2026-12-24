@@ -590,12 +590,6 @@ abstract class AppLocalizations {
   /// **'Close gaps'**
   String get editCloseGaps;
 
-  /// No description provided for @editStoreShots.
-  ///
-  /// In en, this message translates to:
-  /// **'Store screenshots'**
-  String get editStoreShots;
-
   /// No description provided for @editEmpty.
   ///
   /// In en, this message translates to:
@@ -851,7 +845,7 @@ abstract class AppLocalizations {
   /// No description provided for @modelReelAndShots.
   ///
   /// In en, this message translates to:
-  /// **'Both'**
+  /// **'Reel + screenshots'**
   String get modelReelAndShots;
 
   /// No description provided for @modelVoice.
@@ -1079,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @newVideoPickFolderHint.
   ///
   /// In en, this message translates to:
-  /// **'Choose the folder of the app to make a video of.'**
+  /// **'Choose the folder of your app.'**
   String get newVideoPickFolderHint;
 
   /// No description provided for @newVideoRecognized.
@@ -1111,12 +1105,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{app} promo'**
   String newVideoTitle(String app);
-
-  /// No description provided for @newVideoTitleNumbered.
-  ///
-  /// In en, this message translates to:
-  /// **'{app} promo {number}'**
-  String newVideoTitleNumbered(String app, int number);
 
   /// No description provided for @productionStop.
   ///
@@ -1627,6 +1615,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Store screenshots'**
   String get shotsTitle;
+
+  /// No description provided for @shotsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New screenshots'**
+  String get shotsNew;
+
+  /// No description provided for @shotsNewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude takes the pictures and designs the screenshots.'**
+  String get shotsNewNote;
+
+  /// No description provided for @shotsNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: highlight group chat, use dark colors'**
+  String get shotsNewHint;
+
+  /// No description provided for @shotsNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No screenshots yet. Start with New screenshots.'**
+  String get shotsNoProjects;
+
+  /// No description provided for @shotsProjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} screenshots'**
+  String shotsProjectTitle(String app);
+
+  /// No description provided for @shotsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no screenshots yet} =1{1 screenshot} other{{count} screenshots}}'**
+  String shotsCount(int count);
 
   /// No description provided for @shotsText.
   ///

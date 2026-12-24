@@ -15,10 +15,11 @@ Future<void> startVideo(
   BuildContext context,
   WidgetRef ref, {
   AppProject? app,
+  VideoOutput output = VideoOutput.reel,
 }) async {
   final brief = await showRejiDialog<VideoBrief>(
     context,
-    NewVideoDialog(app: app),
+    NewVideoDialog(app: app, output: output),
   );
   if (brief == null || !context.mounted) return;
   final result = await ref.read(homeProvider.notifier).create(brief);

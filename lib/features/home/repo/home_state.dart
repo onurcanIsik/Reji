@@ -23,12 +23,17 @@ class HomeState extends Equatable {
   final String? selectedApp;
   final String query;
 
-  List<String> get apps => {for (final p in projects) p.app}.toList();
+  List<Project> get videos => [
+    for (final p in projects)
+      if (!p.isOnlyShots) p,
+  ];
+
+  List<String> get apps => {for (final p in videos) p.app}.toList();
 
   List<Project> get visibleProjects {
     final key = searchKey(query);
     return [
-      for (final p in projects)
+      for (final p in videos)
         if ((selectedApp == null || p.app == selectedApp) &&
             searchKey('${p.title} ${p.app} ${p.format(L10n.current)}')
                 .contains(key))

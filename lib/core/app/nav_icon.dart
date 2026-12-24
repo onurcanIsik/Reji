@@ -42,6 +42,9 @@ class _NavIconPainter extends CustomPainter {
       case AppSection.projects:
         box(1.7, 3.2, 6.6, 12.8, 0.6);
         box(9.4, 3.2, 14.3, 12.8, 0.6);
+      case AppSection.storeShots:
+        box(1.7, 1.7, 14.3, 14.3, 1.6);
+        box(5.6, 5, 10.4, 14.3, 1.2);
       case AppSection.apps:
         box(1.7, 1.7, 14.3, 14.3, 3);
         line(5.2, 6.4, 9, 6.4);

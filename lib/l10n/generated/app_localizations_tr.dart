@@ -289,9 +289,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get editCloseGaps => 'Boşlukları kapat';
 
   @override
-  String get editStoreShots => 'Mağaza görselleri';
-
-  @override
   String get editEmpty => 'Kurgu henüz boş.';
 
   @override
@@ -444,7 +441,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modelStoreShots => 'Mağaza görselleri';
 
   @override
-  String get modelReelAndShots => 'İkisi de';
+  String get modelReelAndShots => 'Reel + görseller';
 
   @override
   String get modelVoice => 'Sesli';
@@ -563,8 +560,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newVideoNoFolder => 'Klasör seçilmedi';
 
   @override
-  String get newVideoPickFolderHint =>
-      'Videosu çekilecek uygulamanın klasörünü seç.';
+  String get newVideoPickFolderHint => 'Uygulamanın klasörünü seç.';
 
   @override
   String get newVideoRecognized => 'Tanındı';
@@ -582,11 +578,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String newVideoTitle(String app) {
     return '$app tanıtımı';
-  }
-
-  @override
-  String newVideoTitleNumbered(String app, int number) {
-    return '$app tanıtımı $number';
   }
 
   @override
@@ -881,6 +872,35 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shotsTitle => 'Mağaza görselleri';
+
+  @override
+  String get shotsNew => 'Yeni görseller';
+
+  @override
+  String get shotsNewNote => 'Ekranları çekip görselleri Claude tasarlar.';
+
+  @override
+  String get shotsNewHint =>
+      'Örneğin: grup sohbetini öne çıkar, koyu renkler kullan';
+
+  @override
+  String get shotsNoProjects => 'Henüz görsel yok. Yeni görseller ile başla.';
+
+  @override
+  String shotsProjectTitle(String app) {
+    return '$app görselleri';
+  }
+
+  @override
+  String shotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count görsel',
+      zero: 'henüz görsel yok',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get shotsText => 'Yazı';

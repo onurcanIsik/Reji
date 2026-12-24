@@ -6,7 +6,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app/editor_bar.dart';
-import '../../../core/app/reji_route.dart';
 import '../../../core/failure.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/l10n/labels.dart';
@@ -22,7 +21,6 @@ import '../../export/view/export_dialog.dart';
 import '../../home/repo/home_provider.dart';
 import '../../production/repo/production_provider.dart';
 import '../../production/widgets/live_work.dart';
-import '../../shots/view/shots_view.dart';
 import '../repo/edit_provider.dart';
 import '../repo/edit_state.dart';
 import '../widgets/assistant_panel.dart';
@@ -226,13 +224,6 @@ class _TopBar extends ConsumerWidget {
             selected: language,
             onSelected: notifier.setLanguage,
           ),
-        OutlinedButton(
-          onPressed: () => Navigator.push(
-            context,
-            rejiRoute<void>(ShotsView(project: project)),
-          ),
-          child: Text(l10n.editStoreShots),
-        ),
         FilledButton(
           onPressed: () => showRejiDialog<void>(context, ExportDialog(project)),
           child: Text(l10n.export),

@@ -100,9 +100,13 @@ class _NavRow extends StatelessWidget {
                 spacing: 10,
                 children: [
                   NavIcon(section, color: color),
-                  Text(
-                    section.label(context.l10n),
-                    style: RejiText.bodyStrong.copyWith(color: color),
+                  Expanded(
+                    child: Text(
+                      section.label(context.l10n),
+                      style: RejiText.bodyStrong.copyWith(color: color),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
               ),
